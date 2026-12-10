@@ -1,377 +1,435 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='-36%20-36%2072%2072'%3E%3Cpath%20d='M20%20-20%20A28%2028%200%201%200%2020%2020'%20fill='none'%20stroke='%23111'%20stroke-width='9'%20stroke-linecap='round'/%3E%3Cpath%20transform='translate%282,2%29%20scale%28.42%29'%20d='M0%2030%20C-38%208%20-38%20-26%20-18%20-30%20C-9%20-32%20-2%20-25%200%20-18%20C2%20-25%209%20-32%2018%20-30%20C38%20-26%2038%208%200%2030Z'%20fill='%237C5CFC'/%3E%3C/svg%3E">
-<title>CareBridge: Connecting people to better healthcare</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareBridge - Better Healthcare</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <header>
+        <a class="logo" href="#home">
+            <span>Care<span class="logo-accent">Bridge</span></span>
+        </a>
 
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#doctors">Doctors</a>
+            <a href="#hospitals">Hospitals</a>
+            <a href="#medicines">Medicines</a>
+            <a href="#bridgebot">BridgeBot AI</a>
+        </nav>
 
-<header>
-  <a class="logo" href="#home">
-    <svg viewBox="-36 -36 72 72">
-      <path d="M20 -20 A28 28 0 1 0 20 20" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
-      <path transform="translate(2,2) scale(.42)" d="M0 30 C-38 8 -38 -26 -18 -30 C-9 -32 -2 -25 0 -18 C2 -25 9 -32 18 -30 C38 -26 38 8 0 30Z" fill="#7C5CFC"/>
-    </svg>
-    <span>Care<span class="logo-accent">Bridge</span></span>
-  </a>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#doctors">Doctors</a>
-    <a href="#hospitals">Hospitals</a>
-    <a href="#medicines">Medicines</a>
-    <a href="#bridgebot">BridgeBot AI</a>
-  </nav>
-  <div class="header-actions">
-    <a class="btn btn-emergency" href="#ambulance">Emergency</a>
-    <a class="btn btn-dark" href="#booking">Book appointment</a>
-    <a class="btn btn-outline" id="login-btn" href="#login">Login</a>
-  </div>
-
-  <div class="login-pop" id="login" hidden>
-    <div id="l-form-view">
-      <h3 id="l-title">Welcome back</h3>
-      <p class="muted" id="l-sub">Log in to see your appointments and prescriptions.</p>
-      <div id="login-form">
-        <div id="l-name-row" hidden><label for="l-name">Your name</label><input type="text" id="l-name"></div>
-        <label for="l-email">Email or phone</label>
-        <input type="text" id="l-email" placeholder="you@example.com or 10-digit mobile">
-        <label for="l-pass">Password</label>
-        <input type="password" id="l-pass">
-        <p class="login-error" id="l-err" hidden></p>
-        <button class="btn btn-dark login-submit" type="button" id="l-submit">Login</button>
-      </div>
-      <p class="muted login-foot"><span id="l-ask">New to CareBridge?</span> <a href="#login" id="l-switch">Create an account</a></p>
-    </div>
-    <div id="l-user-view" hidden>
-      <div class="login-avatar" id="l-avatar"></div>
-      <h3>Hi, <span id="l-user-name"></span></h3>
-      <p class="muted">You are logged in.</p>
-      <button class="btn btn-outline login-submit" type="button" id="l-logout">Log out</button>
-    </div>
-  </div>
-</header>
-
-<main>
-
-<div class="page" id="home">
-
-<div class="hero">
-  <div class="hero-top">
-  <div class="hero-main">
-  <span class="hero-pill">&#10004; Verified Doctors &middot; <span class="rate">4.8&#9733;</span> Patient Rating</span>
-  <h1>Connecting people to better healthcare.</h1>
-  <p class="subtitle">Quality care for your well-being. Verified doctors are available online, at home and at the hospital.</p>
-  <form class="hero-search" id="hero-search"><input type="search" name="q" placeholder="Search doctors, specialties or symptoms"><button class="btn" type="submit">Search</button></form>
-  <div class="hero-actions">
-    <a class="btn btn-dark" href="#booking">Book appointment &rarr;</a>
-    <a class="btn btn-light" href="#doctors">Find a doctor</a>
-  </div>
-  </div>
-  </div>
-  <div class="hero-stats">
-    <div class="hero-stat"><b>92%</b><span>Patient satisfaction</span></div>
-    <div class="hero-stat"><b>24/7</b><span>Emergency support</span></div>
-    <div class="hero-stat"><b>3 ways</b><span>Online, at home or at the hospital</span></div>
-  </div>
-
-  <ol class="steps">
-    <li><span class="step-no">1</span><div class="step-txt"><b>Share your symptoms</b><span>Our care assistant will gather the details a doctor needs.</span></div></li>
-    <li><span class="step-no">2</span><div class="step-txt"><b>Consult the right specialist</b><span>Compare verified doctors and book an appointment.</span></div></li>
-    <li><span class="step-no">3</span><div class="step-txt"><b>Follow your care plan</b><span>Prescribed medicines and next steps in one place.</span></div></li>
-  </ol>
-</div>
-
-<section class="hp why-band">
-  <div class="why-head">
-    <h2>Why CareBridge</h2>
-    <p>Clear, simple and always within reach.</p>
-  </div>
-  <div class="why-cards">
-    <div class="why-card">
-      <h3>Verified doctors</h3>
-      <svg viewBox="0 0 56 56"><path d="M28 5 L49 13 V28 C49 40 40 49 28 53 C16 49 7 40 7 28 V13Z" fill="#0A5FB4"/><path d="M18 28 L25 35 L38 20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p>Credentials and clinic hours on every profile.</p>
-    </div>
-    <div class="why-card">
-      <h3>Meet your way</h3>
-      <svg viewBox="0 0 56 56"><path d="M5 28 L28 7 L51 28 V50 H5Z" fill="#7C5CFC"/><rect x="25" y="27" width="6" height="16" fill="#fff"/><rect x="20" y="32" width="16" height="6" fill="#fff"/></svg>
-      <p>See a doctor <b>online</b>, <b>at home</b> or <b>at the hospital</b>. You choose what suits you.</p>
-    </div>
-    <div class="why-card">
-      <h3>Help when it can&rsquo;t wait</h3>
-      <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="#D14D4D"/><path d="M28 15 V28 L37 34" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p>Emergency support runs <b>24 hours</b>, with an ambulance request one tap away.</p>
-    </div>
-  </div>
-</section>
-
-<section class="hp hp-alt">
-  <div class="hp-wrap">
-    <div class="hp-head">
-      <h2>Meet your doctor your way</h2>
-      <p>Every doctor lists which options they offer, so you can choose before you book.</p>
-    </div>
-    <div class="ways">
-      <div class="way">
-        <h3>Online video</h3>
-        <p>Talk to a doctor from home. Good for fevers, follow-ups, skin concerns and repeat prescriptions.</p>
-        <ul><li>Online consults from 8:00 am to 10:00 pm</li><li>Care plan and medicines kept in one place</li></ul>
-      </div>
-      <div class="way">
-        <h3>Doctor visits me</h3>
-        <p>A doctor comes to your door. Helpful for older family members, young children or when travel is hard.</p>
-        <ul><li>Offered by selected doctors</li><li>Fee shown on the profile before you book</li></ul>
-      </div>
-      <div class="way">
-        <h3>At the hospital</h3>
-        <p>Meet in person at a partner hospital for tests, procedures or surgery.</p>
-        <ul><li>Partner hospitals with emergency care, ICU and surgery</li><li><a href="#hospitals">See hospitals near you</a></li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="hp hp-alt">
-  <div class="hp-wrap">
-    <div class="hp-head">
-      <h2>Doctors patients book most <a class="h-link" href="#doctors">See all doctors &rsaquo;</a></h2>
-      <p>Open the full list to compare fees and availability.</p>
-    </div>
-    <div class="grid">
-      <div class="doctor">
-        <div class="doctor-top"><div class="avatar tint-1">MK</div><div><h3>Dr. Meera Kapoor</h3><p class="muted">General Physician</p><p class="muted">14 years experience &middot; Rated <b class="rate">&#9733; 4.9</b>/5</p></div></div>
-        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>500</b><a class="btn" href="#booking">Book appointment</a></div>
-      </div>
-      <div class="doctor">
-        <div class="doctor-top"><div class="avatar tint-3">SV</div><div><h3>Dr. Sanjay Verma</h3><p class="muted">Cardiologist</p><p class="muted">21 years experience &middot; Rated <b class="rate">&#9733; 4.9</b>/5</p></div></div>
-        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>900</b><a class="btn" href="#booking">Book appointment</a></div>
-      </div>
-      <div class="doctor">
-        <div class="doctor-top"><div class="avatar tint-4">IN</div><div><h3>Dr. Isha Nair</h3><p class="muted">Dermatologist</p><p class="muted">11 years experience &middot; Rated <b class="rate">&#9733; 4.8</b>/5</p></div></div>
-        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>700</b><a class="btn" href="#booking">Book appointment</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="hp">
-  <div class="hp-wrap hp-bare">
-    <div class="sos">
-      <div>
-        <h2>In an emergency, don&rsquo;t wait</h2>
-        <p>Chest pain, trouble breathing, heavy bleeding or loss of consciousness need help right now. Request an ambulance or call 112.</p>
-      </div>
-      <div class="row">
-        <a class="btn btn-emergency" href="#ambulance">Request ambulance</a>
-        <a class="btn btn-outline" href="tel:112">Call 112</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="hp">
-  <div class="find-banner">
-    <div>
-      <h2>Not sure which doctor to see?</h2>
-      <p>Type a symptom like fever or headache, and we will show you the right specialist.</p>
-      <a class="find-btn" href="#doctors">Find my doctor <span>&rarr;</span></a>
-    </div>
-    <svg class="find-art" viewBox="0 0 320 260">
-      <circle cx="160" cy="130" r="100" fill="#7C5CFC"/>
-      <path d="M160 82 V178 M112 130 H208" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
-    </svg>
-  </div>
-</section>
-
-<section class="hp hp-alt">
-  <div class="hp-wrap">
-    <div class="hp-head">
-      <h2>What patients say</h2>
-      <p>Feedback from patients after their visits.</p>
-    </div>
-    <div class="quotes quotes-7">
-      <div class="quote">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p>&ldquo;I knew the fee and the doctor&rsquo;s experience before I booked. No phone calls, no surprises.&rdquo;</p>
-        <div class="who"><b>Dushyant Maurya</b>, online video visit</div>
-      </div>
-      <div class="quote">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p>&ldquo;My father finds travel hard. The doctor came home and the fee matched the profile.&rdquo;</p>
-        <div class="who"><b>Ishita Jain</b>, home visit</div>
-      </div>
-      <div class="quote">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
-        <p>&ldquo;I booked a late-evening consult for my daughter. The medicine checklist helped me stay on track.&rdquo;</p>
-        <div class="who"><b>Anuj Giri</b>, online video visit</div>
-      </div>
-    </div>
-    <div class="quotes-more" id="more-reviews">
-      <div class="quotes-more-inner">
-        <div class="quotes quotes-7">
-          <div class="quote">
-            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p>&ldquo;I could compare three pediatricians in one place and book one for the next morning. The fee was clear.&rdquo;</p>
-            <div class="who"><b>Anish Kumar</b>, online video visit</div>
-          </div>
-          <div class="quote">
-            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
-            <p>&ldquo;The hospital page showed which places had emergency care and ICU, so I knew where to go for my uncle&rsquo;s surgery.&rdquo;</p>
-            <div class="who"><b>Rajkumar</b>, hospital visit</div>
-          </div>
-          <div class="quote">
-            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p>&ldquo;Ticking off each tablet on the medicines page kept my mother&rsquo;s routine simple.&rdquo;</p>
-            <div class="who"><b>Sonika</b>, medicines checklist</div>
-          </div>
-          <div class="quote">
-            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p>&ldquo;The doctor explained everything clearly and the next steps were easy to find afterwards.&rdquo;</p>
-            <div class="who"><b>Abhijit</b>, home visit</div>
-          </div>
+        <div class="header-actions">
+            <a class="btn btn-emergency" href="#ambulance">Emergency</a>
+            <a class="btn btn-dark" href="#booking">Book appointment</a>
+            <a class="btn btn-outline" href="#login">Login</a>
         </div>
-      </div>
-    </div>
-    <div class="quotes-toggle-row">
-      <button type="button" class="btn btn-outline quotes-toggle" id="reviews-toggle" aria-expanded="false" aria-controls="more-reviews">
-        <span class="quotes-toggle-label">Show more reviews</span>
-        <span class="quotes-toggle-arrow" aria-hidden="true"></span>
-      </button>
-    </div>
-  </div>
-</section>
+    </header>
 
-<section class="hp">
-  <div class="hp-wrap">
-    <div class="hp-head">
-      <h2>Simple health tips</h2>
-      <p>General guidance only. A doctor can advise you on your own case.</p>
-    </div>
-    <div class="tips">
-      <div class="tip">
-        <h3>Keep a list of your medicines</h3>
-        <p>Note the name, dose and timing of everything you take, and show it to every doctor you meet.</p>
-        <a href="#medicines">Open your medicines</a>
-      </div>
-      <div class="tip">
-        <h3>Don&rsquo;t start antibiotics on your own</h3>
-        <p>Antibiotics only work against bacteria, and only a doctor can tell whether you need one.</p>
-      </div>
-      <div class="tip">
-        <h3>Know when a fever needs a doctor</h3>
-        <p>See a doctor if a fever lasts more than three days. Get emergency help for trouble breathing, chest pain or confusion.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    <main>
+        <div class="page" id="home">
 
-<section class="hp hp-alt">
-  <div class="hp-wrap">
-    <div class="hp-head">
-      <h2>Common questions</h2>
-    </div>
-    <div class="faq">
-      <div class="faq-item">
-        <input type="checkbox" id="faq-1" class="faq-check">
-        <label for="faq-1" class="faq-q"><span>How do I book an appointment?</span><span class="faq-toggle"></span></label>
-        <div class="faq-a"><div class="faq-a-inner"><p>Pick a doctor, choose online video, home visit or hospital, select a time and confirm. The fee is on the doctor&rsquo;s profile.</p></div></div>
-      </div>
-      <div class="faq-item">
-        <input type="checkbox" id="faq-2" class="faq-check">
-        <label for="faq-2" class="faq-q"><span>What does a consultation cost?</span><span class="faq-toggle"></span></label>
-        <div class="faq-a"><div class="faq-a-inner"><p>Each doctor sets their own fee, and it is shown in rupees on their profile before you book.</p></div></div>
-      </div>
-      <div class="faq-item">
-        <input type="checkbox" id="faq-4" class="faq-check">
-        <label for="faq-4" class="faq-q"><span>Is BridgeBot a doctor?</span><span class="faq-toggle"></span></label>
-        <div class="faq-a"><div class="faq-a-inner"><p>No. BridgeBot is an AI care assistant that will ask about your symptoms and point you to the right type of specialist. She does not diagnose.</p></div></div>
-      </div>
-      <div class="faq-item">
-        <input type="checkbox" id="faq-5" class="faq-check">
-        <label for="faq-5" class="faq-q"><span>What should I do in an emergency?</span><span class="faq-toggle"></span></label>
-        <div class="faq-a"><div class="faq-a-inner"><p>Call 112 straight away, or use the Emergency button to request an ambulance. Emergency support is available 24 hours.</p></div></div>
-      </div>
-      <div class="faq-item">
-        <input type="checkbox" id="faq-6" class="faq-check">
-        <label for="faq-6" class="faq-q"><span>Can I choose between an online and an in-person visit?</span><span class="faq-toggle"></span></label>
-        <div class="faq-a"><div class="faq-a-inner"><p>Yes. Each doctor&rsquo;s profile shows whether they offer online video, home visits or the hospital, so you can pick before you book.</p></div></div>
-      </div>
-      <div class="faq-item">
-        <input type="checkbox" id="faq-7" class="faq-check">
-        <label for="faq-7" class="faq-q"><span>How do I find the right specialist if I am not sure?</span><span class="faq-toggle"></span></label>
-        <div class="faq-a"><div class="faq-a-inner"><p>Search by symptom on the home page or the Doctors tab, for example fever or skin rash, or browse the specialties list. You can also open the BridgeBot AI page and describe how you feel.</p></div></div>
-      </div>
-      <div class="faq-item">
-        <input type="checkbox" id="faq-8" class="faq-check">
-        <label for="faq-8" class="faq-q"><span>What are your clinic hours?</span><span class="faq-toggle"></span></label>
-        <div class="faq-a"><div class="faq-a-inner"><p>Monday to Friday, 9:00 am to 6:00 pm, and Saturday, 9:00 am to 2:00 pm. Online consults run from 8:00 am to 10:00 pm, and emergency support is available 24 hours.</p></div></div>
-      </div>
-      <div class="faq-item">
-        <input type="checkbox" id="faq-9" class="faq-check">
-        <label for="faq-9" class="faq-q"><span>Where do I see my medicines after a visit?</span><span class="faq-toggle"></span></label>
-        <div class="faq-a"><div class="faq-a-inner"><p>Open the Medicines tab. Each condition lists the medicines a doctor may advise, with timings, and you can tick each one when you have taken it.</p></div></div>
-      </div>
-      <div class="faq-item">
-        <input type="checkbox" id="faq-10" class="faq-check">
-        <label for="faq-10" class="faq-q"><span>How do I find a hospital near me?</span><span class="faq-toggle"></span></label>
-        <div class="faq-a"><div class="faq-a-inner"><p>Open the Hospitals tab to see partner hospitals with their distance, services such as ICU and surgery, and a Get directions button.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-main">
+                    <span class="hero-pill">
+                        ✔ Verified Doctors · 4.8★ Patient Rating
+                    </span>
 
-<section class="cta">
-  <h2>Ready to see a doctor?</h2>
-  <p>Choose a verified specialist and book in a few taps.</p>
-  <div class="hero-actions">
-    <a class="btn btn-dark" href="#booking">Book appointment</a>
-    <a class="btn btn-ghost" href="#doctors">Find a doctor</a>
-  </div>
-</section>
+                    <h1>Connecting people to better healthcare.</h1>
 
-</div>
+                    <p class="subtitle">
+                        Quality care for your well-being. Verified doctors
+                        are available online, at home and at the hospital.
+                    </p>
 
-<div class="page" id="doctors">
+                    <form class="hero-search" id="hero-search">
+                        <input type="search"
+                            name="q"
+                            placeholder="Search doctors, specialties or symptoms">
+                        <button class="btn" type="submit">Search</button>
+                    </form>
 
-<section>
-  <h2>Doctors</h2>
-  <p class="subtitle">Choose how you want to meet the doctor to filter the list.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-dark" href="#booking">
+                            Book appointment →
+                        </a>
+                        <a class="btn btn-light" href="#doctors">
+                            Find a doctor
+                        </a>
+                    </div>
+                </div>
 
-  <div class="feature-strip">
-    <div>
-      <h3>Personalized care for healthier living</h3>
-      <p class="muted" style="margin-top:6px;">From everyday viral fever consultations to cardiology, neurology, and orthopedics, connect directly with experienced specialists across India.</p>
-      <div class="stats-row">
-        <div class="stat"><b>92%</b><span>Patient Satisfaction</span></div>
-        <div class="stat"><b>8</b><span>Medical Specialties</span></div>
-        <div class="stat"><b>24/7</b><span>Emergency Support</span></div>
-      </div>
-    </div>
-  </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <b>92%</b>
+                        <span>Patient satisfaction</span>
+                    </div>
 
-  <div class="search"><input type="search" id="q-doctors" placeholder="Search doctors by name, specialty or symptom"></div>
-  <p class="result-count" id="c-doctors"></p>
-  <p class="no-results" id="e-doctors" hidden></p>
+                    <div class="hero-stat">
+                        <b>24/7</b>
+                        <span>Emergency support</span>
+                    </div>
 
-  <div class="filter">
-    <input type="radio" name="mode" id="f-all" checked>
-    <input type="radio" name="mode" id="f-online">
-    <input type="radio" name="mode" id="f-home">
-    <input type="radio" name="mode" id="f-hospital">
+                    <div class="hero-stat">
+                        <b>3 ways</b>
+                        <span>Online, home or hospital</span>
+                    </div>
+                </div>
 
-    <div class="tabs">
-      <label for="f-all">All doctors</label>
-      <label for="f-online">Online</label>
-      <label for="f-home">Home visit</label>
-      <label for="f-hospital">At hospital</label>
-    </div>
+                <ol class="steps">
+                    <li>
+                        <span class="step-no">1</span>
+                        <div class="step-txt">
+                            <b>Share your symptoms</b>
+                            <span>Our care assistant gathers the details a doctor needs.</span>
+                        </div>
+                    </li>
 
-    <div class="grid">
+                    <li>
+                        <span class="step-no">2</span>
+                        <div class="step-txt">
+                            <b>Consult the right specialist</b>
+                            <span>Compare verified doctors and book an appointment.</span>
+                        </div>
+                    </li>
+
+                    <li>
+                        <span class="step-no">3</span>
+                        <div class="step-txt">
+                            <b>Follow your care plan</b>
+                            <span>Prescribed medicines and next steps in one place.</span>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Why CareBridge -->
+            <section class="hp why-band">
+                <div class="why-head">
+                    <h2>Why CareBridge</h2>
+                    <p>Clear, simple and always within reach.</p>
+                </div>
+
+                <div class="why-cards">
+                    <div class="why-card">
+                        <h3>Verified doctors</h3>
+                        <p>Credentials and clinic hours on every profile.</p>
+                    </div>
+
+                    <div class="why-card">
+                        <h3>Meet your way</h3>
+                        <p>See a doctor online, at home or at the hospital.</p>
+                    </div>
+
+                    <div class="why-card">
+                        <h3>Help when it can't wait</h3>
+                        <p>Emergency support runs 24 hours.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Consultation Options -->
+            <section class="hp hp-alt">
+                <div class="hp-wrap">
+                    <div class="hp-head">
+                        <h2>Meet your doctor your way</h2>
+                        <p>Choose the consultation method that suits you.</p>
+                    </div>
+
+                    <div class="ways">
+                        <div class="way">
+                            <h3>Online video</h3>
+                            <p>Talk to a doctor from home.</p>
+                            <ul>
+                                <li>Online consultations</li>
+                                <li>Care plan and medicines in one place</li>
+                            </ul>
+                        </div>
+
+                        <div class="way">
+                            <h3>Doctor visits me</h3>
+                            <p>A doctor comes to your door.</p>
+                            <ul>
+                                <li>Home visits by selected doctors</li>
+                                <li>Fee shown before booking</li>
+                            </ul>
+                        </div>
+
+                        <div class="way">
+                            <h3>At the hospital</h3>
+                            <p>Meet in person at a partner hospital.</p>
+                            <ul>
+                                <li>Emergency care and ICU</li>
+                                <li><a href="#hospitals">See hospitals</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Popular Doctors -->
+            <section class="hp">
+                <div class="hp-wrap">
+                    <div class="hp-head">
+                        <h2>Doctors patients book most</h2>
+                        <p>Compare fees and availability.</p>
+                    </div>
+
+                    <div class="grid">
+                        <div class="doctor">
+                            <div class="doctor-top">
+                                <div class="avatar tint-1">MK</div>
+                                <div>
+                                    <h3>Dr. Meera Kapoor</h3>
+                                    <p class="muted">General Physician</p>
+                                    <p class="muted">14 years experience · ★ 4.9</p>
+                                </div>
+                            </div>
+
+                            <div class="doctor-foot">
+                                <b class="fee">₹500</b>
+                                <a class="btn" href="#booking">Book appointment</a>
+                            </div>
+                        </div>
+
+                        <div class="doctor">
+                            <div class="doctor-top">
+                                <div class="avatar tint-3">SV</div>
+                                <div>
+                                    <h3>Dr. Sanjay Verma</h3>
+                                    <p class="muted">Cardiologist</p>
+                                    <p class="muted">21 years experience · ★ 4.9</p>
+                                </div>
+                            </div>
+
+                            <div class="doctor-foot">
+                                <b class="fee">₹900</b>
+                                <a class="btn" href="#booking">Book appointment</a>
+                            </div>
+                        </div>
+
+                        <div class="doctor">
+                            <div class="doctor-top">
+                                <div class="avatar tint-4">IN</div>
+                                <div>
+                                    <h3>Dr. Isha Nair</h3>
+                                    <p class="muted">Dermatologist</p>
+                                    <p class="muted">11 years experience · ★ 4.8</p>
+                                </div>
+                            </div>
+
+                            <div class="doctor-foot">
+                                <b class="fee">₹700</b>
+                                <a class="btn" href="#booking">Book appointment</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emergency -->
+            <section class="hp">
+                <div class="hp-wrap hp-bare">
+                    <div class="sos">
+                        <div>
+                            <h2>In an emergency, don't wait</h2>
+                            <p>
+                                Chest pain, trouble breathing, heavy bleeding
+                                or loss of consciousness need help right now.
+                                Request an ambulance or call 112.
+                            </p>
+                        </div>
+
+                        <div class="row">
+                            <a class="btn btn-emergency" href="#ambulance">
+                                Request ambulance
+                            </a>
+                            <a class="btn btn-outline" href="tel:112">
+                                Call 112
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Find Doctor -->
+            <section class="hp">
+                <div class="find-banner">
+                    <div>
+                        <h2>Not sure which doctor to see?</h2>
+                        <p>
+                            Type a symptom like fever or headache,
+                            and we will show you the right specialist.
+                        </p>
+                        <a class="find-btn" href="#doctors">
+                            Find my doctor →
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Patient Reviews -->
+            <section class="hp hp-alt">
+                <div class="hp-wrap">
+                    <div class="hp-head">
+                        <h2>What patients say</h2>
+                        <p>Feedback from patients after their visits.</p>
+                    </div>
+
+                    <div class="quotes">
+                        <div class="quote">
+                            <div class="stars">★★★★★</div>
+                            <p>
+                                "I knew the fee and the doctor's experience
+                                before I booked. No phone calls, no surprises."
+                            </p>
+                            <div class="who">
+                                <b>Dushyant Maurya</b>, online video visit
+                            </div>
+                        </div>
+
+                        <div class="quote">
+                            <div class="stars">★★★★★</div>
+                            <p>
+                                "My father finds travel hard.
+                                The doctor came home."
+                            </p>
+                            <div class="who">
+                                <b>Anish Kumar</b>, home visit
+                            </div>
+                        </div>
+
+                        <div class="quote">
+                            <div class="stars">★★★★☆</div>
+                            <p>
+                                "The medicine checklist helped me
+                                stay on track."
+                            </p>
+                            <div class="who">
+                                <b>Ishita Jain</b>, online video visit
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Tips -->
+            <section class="hp">
+                <div class="hp-wrap">
+                    <div class="hp-head">
+                        <h2>Simple health tips</h2>
+                        <p>General guidance for better health.</p>
+                    </div>
+
+                    <div class="tips">
+                        <div class="tip">
+                            <h3>Keep a list of your medicines</h3>
+                            <p>Note the name, dose and timing of everything you take.</p>
+                            <a href="#medicines">Open your medicines</a>
+                        </div>
+
+                        <div class="tip">
+                            <h3>Don't start antibiotics on your own</h3>
+                            <p>Ask a doctor before taking antibiotics.</p>
+                        </div>
+
+                        <div class="tip">
+                            <h3>Know when a fever needs a doctor</h3>
+                            <p>Seek medical advice if a fever lasts more than three days.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section class="hp hp-alt">
+                <div class="hp-wrap">
+                    <div class="hp-head">
+                        <h2>Common questions</h2>
+                    </div>
+
+                    <div class="faq">
+                        <div class="faq-item">
+                            <input type="checkbox" id="faq-1" class="faq-check">
+                            <label for="faq-1" class="faq-q">
+                                <span>How do I book an appointment?</span>
+                                <span class="faq-toggle"></span>
+                            </label>
+                            <div class="faq-a">
+                                <div class="faq-a-inner">
+                                    <p>Pick a doctor, choose a consultation method,
+                                    select a time and confirm.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <input type="checkbox" id="faq-2" class="faq-check">
+                            <label for="faq-2" class="faq-q">
+                                <span>What does a consultation cost?</span>
+                                <span class="faq-toggle"></span>
+                            </label>
+                            <div class="faq-a">
+                                <div class="faq-a-inner">
+                                    <p>Each doctor sets their own fee,
+                                    displayed on their profile.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <input type="checkbox" id="faq-3" class="faq-check">
+                            <label for="faq-3" class="faq-q">
+                                <span>Is BridgeBot a doctor?</span>
+                                <span class="faq-toggle"></span>
+                            </label>
+                            <div class="faq-a">
+                                <div class="faq-a-inner">
+                                    <p>No. BridgeBot is an AI care assistant.
+                                    It does not diagnose.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <input type="checkbox" id="faq-4" class="faq-check">
+                            <label for="faq-4" class="faq-q">
+                                <span>What should I do in an emergency?</span>
+                                <span class="faq-toggle"></span>
+                            </label>
+                            <div class="faq-a">
+                                <div class="faq-a-inner">
+                                    <p>Call 112 immediately or request an ambulance.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final CTA -->
+            <section class="cta">
+                <h2>Ready to see a doctor?</h2>
+                <p>Choose a verified specialist and book in a few taps.</p>
+
+                <div class="hero-actions">
+                    <a class="btn btn-dark" href="#booking">
+                        Book appointment
+                    </a>
+                    <a class="btn btn-ghost" href="#doctors">
+                        Find a doctor
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>
