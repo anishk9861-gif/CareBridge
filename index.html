@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='-36%20-36%2072%2072'%3E%3Cpath%20d='M20%20-20%20A28%2028%200%201%200%2020%2020'%20fill='none'%20stroke='%23111'%20stroke-width='9'%20stroke-linecap='round'/%3E%3Cpath%20transform='translate%282,2%29%20scale%28.42%29'%20d='M0%2030%20C-38%208%20-38%20-26%20-18%20-30%20C-9%20-32%20-2%20-25%200%20-18%20C2%20-25%209%20-32%2018%20-30%20C38%20-26%2038%208%200%2030Z'%20fill='%237C5CFC'/%3E%3C/svg%3E">
+<title>CareBridge: Connecting people to better healthcare</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+
+<header>
+  <a class="logo" href="#home">
+    <svg viewBox="-36 -36 72 72">
+      <path d="M20 -20 A28 28 0 1 0 20 20" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+      <path transform="translate(2,2) scale(.42)" d="M0 30 C-38 8 -38 -26 -18 -30 C-9 -32 -2 -25 0 -18 C2 -25 9 -32 18 -30 C38 -26 38 8 0 30Z" fill="#7C5CFC"/>
+    </svg>
+    <span>Care<span class="logo-accent">Bridge</span></span>
+  </a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#hospitals">Hospitals</a>
+    <a href="#medicines">Medicines</a>
+    <a href="#bridgebot">BridgeBot AI</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn btn-emergency" href="#ambulance">Emergency</a>
+    <a class="btn btn-dark" href="#booking">Book appointment</a>
+    <a class="btn btn-outline" id="login-btn" href="#login">Login</a>
+  </div>
+
+  <div class="login-pop" id="login" hidden>
+    <div id="l-form-view">
+      <h3 id="l-title">Welcome back</h3>
+      <p class="muted" id="l-sub">Log in to see your appointments and prescriptions.</p>
+      <div id="login-form">
+        <div id="l-name-row" hidden><label for="l-name">Your name</label><input type="text" id="l-name"></div>
+        <label for="l-email">Email or phone</label>
+        <input type="text" id="l-email" placeholder="you@example.com or 10-digit mobile">
+        <label for="l-pass">Password</label>
+        <input type="password" id="l-pass">
+        <p class="login-error" id="l-err" hidden></p>
+        <button class="btn btn-dark login-submit" type="button" id="l-submit">Login</button>
+      </div>
+      <p class="muted login-foot"><span id="l-ask">New to CareBridge?</span> <a href="#login" id="l-switch">Create an account</a></p>
+    </div>
+    <div id="l-user-view" hidden>
+      <div class="login-avatar" id="l-avatar"></div>
+      <h3>Hi, <span id="l-user-name"></span></h3>
+      <p class="muted">You are logged in.</p>
+      <button class="btn btn-outline login-submit" type="button" id="l-logout">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="page" id="home">
+
+<div class="hero">
+  <div class="hero-top">
+  <div class="hero-main">
+  <span class="hero-pill">&#10004; Verified Doctors &middot; <span class="rate">4.8&#9733;</span> Patient Rating</span>
+  <h1>Connecting people to better healthcare.</h1>
+  <p class="subtitle">Quality care for your well-being. Verified doctors are available online, at home and at the hospital.</p>
+  <form class="hero-search" id="hero-search"><input type="search" name="q" placeholder="Search doctors, specialties or symptoms"><button class="btn" type="submit">Search</button></form>
+  <div class="hero-actions">
+    <a class="btn btn-dark" href="#booking">Book appointment &rarr;</a>
+    <a class="btn btn-light" href="#doctors">Find a doctor</a>
+  </div>
+  </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><b>92%</b><span>Patient satisfaction</span></div>
+    <div class="hero-stat"><b>24/7</b><span>Emergency support</span></div>
+    <div class="hero-stat"><b>3 ways</b><span>Online, at home or at the hospital</span></div>
+  </div>
+
+  <ol class="steps">
+    <li><span class="step-no">1</span><div class="step-txt"><b>Share your symptoms</b><span>Our care assistant will gather the details a doctor needs.</span></div></li>
+    <li><span class="step-no">2</span><div class="step-txt"><b>Consult the right specialist</b><span>Compare verified doctors and book an appointment.</span></div></li>
+    <li><span class="step-no">3</span><div class="step-txt"><b>Follow your care plan</b><span>Prescribed medicines and next steps in one place.</span></div></li>
+  </ol>
+</div>
+
+<section class="hp why-band">
+  <div class="why-head">
+    <h2>Why CareBridge</h2>
+    <p>Clear, simple and always within reach.</p>
+  </div>
+  <div class="why-cards">
+    <div class="why-card">
+      <h3>Verified doctors</h3>
+      <svg viewBox="0 0 56 56"><path d="M28 5 L49 13 V28 C49 40 40 49 28 53 C16 49 7 40 7 28 V13Z" fill="#0A5FB4"/><path d="M18 28 L25 35 L38 20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p>Credentials and clinic hours on every profile.</p>
+    </div>
+    <div class="why-card">
+      <h3>Meet your way</h3>
+      <svg viewBox="0 0 56 56"><path d="M5 28 L28 7 L51 28 V50 H5Z" fill="#7C5CFC"/><rect x="25" y="27" width="6" height="16" fill="#fff"/><rect x="20" y="32" width="16" height="6" fill="#fff"/></svg>
+      <p>See a doctor <b>online</b>, <b>at home</b> or <b>at the hospital</b>. You choose what suits you.</p>
+    </div>
+    <div class="why-card">
+      <h3>Help when it can&rsquo;t wait</h3>
+      <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="#D14D4D"/><path d="M28 15 V28 L37 34" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p>Emergency support runs <b>24 hours</b>, with an ambulance request one tap away.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hp hp-alt">
+  <div class="hp-wrap">
+    <div class="hp-head">
+      <h2>Meet your doctor your way</h2>
+      <p>Every doctor lists which options they offer, so you can choose before you book.</p>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <h3>Online video</h3>
+        <p>Talk to a doctor from home. Good for fevers, follow-ups, skin concerns and repeat prescriptions.</p>
+        <ul><li>Online consults from 8:00 am to 10:00 pm</li><li>Care plan and medicines kept in one place</li></ul>
+      </div>
+      <div class="way">
+        <h3>Doctor visits me</h3>
+        <p>A doctor comes to your door. Helpful for older family members, young children or when travel is hard.</p>
+        <ul><li>Offered by selected doctors</li><li>Fee shown on the profile before you book</li></ul>
+      </div>
+      <div class="way">
+        <h3>At the hospital</h3>
+        <p>Meet in person at a partner hospital for tests, procedures or surgery.</p>
+        <ul><li>Partner hospitals with emergency care, ICU and surgery</li><li><a href="#hospitals">See hospitals near you</a></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hp hp-alt">
+  <div class="hp-wrap">
+    <div class="hp-head">
+      <h2>Doctors patients book most <a class="h-link" href="#doctors">See all doctors &rsaquo;</a></h2>
+      <p>Open the full list to compare fees and availability.</p>
+    </div>
+    <div class="grid">
+      <div class="doctor">
+        <div class="doctor-top"><div class="avatar tint-1">MK</div><div><h3>Dr. Meera Kapoor</h3><p class="muted">General Physician</p><p class="muted">14 years experience &middot; Rated <b class="rate">&#9733; 4.9</b>/5</p></div></div>
+        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>500</b><a class="btn" href="#booking">Book appointment</a></div>
+      </div>
+      <div class="doctor">
+        <div class="doctor-top"><div class="avatar tint-3">SV</div><div><h3>Dr. Sanjay Verma</h3><p class="muted">Cardiologist</p><p class="muted">21 years experience &middot; Rated <b class="rate">&#9733; 4.9</b>/5</p></div></div>
+        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>900</b><a class="btn" href="#booking">Book appointment</a></div>
+      </div>
+      <div class="doctor">
+        <div class="doctor-top"><div class="avatar tint-4">IN</div><div><h3>Dr. Isha Nair</h3><p class="muted">Dermatologist</p><p class="muted">11 years experience &middot; Rated <b class="rate">&#9733; 4.8</b>/5</p></div></div>
+        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>700</b><a class="btn" href="#booking">Book appointment</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hp">
+  <div class="hp-wrap hp-bare">
+    <div class="sos">
+      <div>
+        <h2>In an emergency, don&rsquo;t wait</h2>
+        <p>Chest pain, trouble breathing, heavy bleeding or loss of consciousness need help right now. Request an ambulance or call 112.</p>
+      </div>
+      <div class="row">
+        <a class="btn btn-emergency" href="#ambulance">Request ambulance</a>
+        <a class="btn btn-outline" href="tel:112">Call 112</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hp">
+  <div class="find-banner">
+    <div>
+      <h2>Not sure which doctor to see?</h2>
+      <p>Type a symptom like fever or headache, and we will show you the right specialist.</p>
+      <a class="find-btn" href="#doctors">Find my doctor <span>&rarr;</span></a>
+    </div>
+    <svg class="find-art" viewBox="0 0 320 260">
+      <circle cx="160" cy="130" r="100" fill="#7C5CFC"/>
+      <path d="M160 82 V178 M112 130 H208" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<section class="hp hp-alt">
+  <div class="hp-wrap">
+    <div class="hp-head">
+      <h2>What patients say</h2>
+      <p>Feedback from patients after their visits.</p>
+    </div>
+    <div class="quotes quotes-7">
+      <div class="quote">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>&ldquo;I knew the fee and the doctor&rsquo;s experience before I booked. No phone calls, no surprises.&rdquo;</p>
+        <div class="who"><b>Dushyant Maurya</b>, online video visit</div>
+      </div>
+      <div class="quote">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>&ldquo;My father finds travel hard. The doctor came home and the fee matched the profile.&rdquo;</p>
+        <div class="who"><b>Ishita Jain</b>, home visit</div>
+      </div>
+      <div class="quote">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+        <p>&ldquo;I booked a late-evening consult for my daughter. The medicine checklist helped me stay on track.&rdquo;</p>
+        <div class="who"><b>Anuj Giri</b>, online video visit</div>
+      </div>
+    </div>
+    <div class="quotes-more" id="more-reviews">
+      <div class="quotes-more-inner">
+        <div class="quotes quotes-7">
+          <div class="quote">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>&ldquo;I could compare three pediatricians in one place and book one for the next morning. The fee was clear.&rdquo;</p>
+            <div class="who"><b>Anish Kumar</b>, online video visit</div>
+          </div>
+          <div class="quote">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <p>&ldquo;The hospital page showed which places had emergency care and ICU, so I knew where to go for my uncle&rsquo;s surgery.&rdquo;</p>
+            <div class="who"><b>Rajkumar</b>, hospital visit</div>
+          </div>
+          <div class="quote">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>&ldquo;Ticking off each tablet on the medicines page kept my mother&rsquo;s routine simple.&rdquo;</p>
+            <div class="who"><b>Sonika</b>, medicines checklist</div>
+          </div>
+          <div class="quote">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>&ldquo;The doctor explained everything clearly and the next steps were easy to find afterwards.&rdquo;</p>
+            <div class="who"><b>Abhijit</b>, home visit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quotes-toggle-row">
+      <button type="button" class="btn btn-outline quotes-toggle" id="reviews-toggle" aria-expanded="false" aria-controls="more-reviews">
+        <span class="quotes-toggle-label">Show more reviews</span>
+        <span class="quotes-toggle-arrow" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="hp">
+  <div class="hp-wrap">
+    <div class="hp-head">
+      <h2>Simple health tips</h2>
+      <p>General guidance only. A doctor can advise you on your own case.</p>
+    </div>
+    <div class="tips">
+      <div class="tip">
+        <h3>Keep a list of your medicines</h3>
+        <p>Note the name, dose and timing of everything you take, and show it to every doctor you meet.</p>
+        <a href="#medicines">Open your medicines</a>
+      </div>
+      <div class="tip">
+        <h3>Don&rsquo;t start antibiotics on your own</h3>
+        <p>Antibiotics only work against bacteria, and only a doctor can tell whether you need one.</p>
+      </div>
+      <div class="tip">
+        <h3>Know when a fever needs a doctor</h3>
+        <p>See a doctor if a fever lasts more than three days. Get emergency help for trouble breathing, chest pain or confusion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hp hp-alt">
+  <div class="hp-wrap">
+    <div class="hp-head">
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <input type="checkbox" id="faq-1" class="faq-check">
+        <label for="faq-1" class="faq-q"><span>How do I book an appointment?</span><span class="faq-toggle"></span></label>
+        <div class="faq-a"><div class="faq-a-inner"><p>Pick a doctor, choose online video, home visit or hospital, select a time and confirm. The fee is on the doctor&rsquo;s profile.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <input type="checkbox" id="faq-2" class="faq-check">
+        <label for="faq-2" class="faq-q"><span>What does a consultation cost?</span><span class="faq-toggle"></span></label>
+        <div class="faq-a"><div class="faq-a-inner"><p>Each doctor sets their own fee, and it is shown in rupees on their profile before you book.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <input type="checkbox" id="faq-4" class="faq-check">
+        <label for="faq-4" class="faq-q"><span>Is BridgeBot a doctor?</span><span class="faq-toggle"></span></label>
+        <div class="faq-a"><div class="faq-a-inner"><p>No. BridgeBot is an AI care assistant that will ask about your symptoms and point you to the right type of specialist. She does not diagnose.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <input type="checkbox" id="faq-5" class="faq-check">
+        <label for="faq-5" class="faq-q"><span>What should I do in an emergency?</span><span class="faq-toggle"></span></label>
+        <div class="faq-a"><div class="faq-a-inner"><p>Call 112 straight away, or use the Emergency button to request an ambulance. Emergency support is available 24 hours.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <input type="checkbox" id="faq-6" class="faq-check">
+        <label for="faq-6" class="faq-q"><span>Can I choose between an online and an in-person visit?</span><span class="faq-toggle"></span></label>
+        <div class="faq-a"><div class="faq-a-inner"><p>Yes. Each doctor&rsquo;s profile shows whether they offer online video, home visits or the hospital, so you can pick before you book.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <input type="checkbox" id="faq-7" class="faq-check">
+        <label for="faq-7" class="faq-q"><span>How do I find the right specialist if I am not sure?</span><span class="faq-toggle"></span></label>
+        <div class="faq-a"><div class="faq-a-inner"><p>Search by symptom on the home page or the Doctors tab, for example fever or skin rash, or browse the specialties list. You can also open the BridgeBot AI page and describe how you feel.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <input type="checkbox" id="faq-8" class="faq-check">
+        <label for="faq-8" class="faq-q"><span>What are your clinic hours?</span><span class="faq-toggle"></span></label>
+        <div class="faq-a"><div class="faq-a-inner"><p>Monday to Friday, 9:00 am to 6:00 pm, and Saturday, 9:00 am to 2:00 pm. Online consults run from 8:00 am to 10:00 pm, and emergency support is available 24 hours.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <input type="checkbox" id="faq-9" class="faq-check">
+        <label for="faq-9" class="faq-q"><span>Where do I see my medicines after a visit?</span><span class="faq-toggle"></span></label>
+        <div class="faq-a"><div class="faq-a-inner"><p>Open the Medicines tab. Each condition lists the medicines a doctor may advise, with timings, and you can tick each one when you have taken it.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <input type="checkbox" id="faq-10" class="faq-check">
+        <label for="faq-10" class="faq-q"><span>How do I find a hospital near me?</span><span class="faq-toggle"></span></label>
+        <div class="faq-a"><div class="faq-a-inner"><p>Open the Hospitals tab to see partner hospitals with their distance, services such as ICU and surgery, and a Get directions button.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to see a doctor?</h2>
+  <p>Choose a verified specialist and book in a few taps.</p>
+  <div class="hero-actions">
+    <a class="btn btn-dark" href="#booking">Book appointment</a>
+    <a class="btn btn-ghost" href="#doctors">Find a doctor</a>
+  </div>
+</section>
+
+</div>
+
+<div class="page" id="doctors">
+
+<section>
+  <h2>Doctors</h2>
+  <p class="subtitle">Choose how you want to meet the doctor to filter the list.</p>
+
+  <div class="feature-strip">
+    <div>
+      <h3>Personalized care for healthier living</h3>
+      <p class="muted" style="margin-top:6px;">From everyday viral fever consultations to cardiology, neurology, and orthopedics, connect directly with experienced specialists across India.</p>
+      <div class="stats-row">
+        <div class="stat"><b>92%</b><span>Patient Satisfaction</span></div>
+        <div class="stat"><b>8</b><span>Medical Specialties</span></div>
+        <div class="stat"><b>24/7</b><span>Emergency Support</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="search"><input type="search" id="q-doctors" placeholder="Search doctors by name, specialty or symptom"></div>
+  <p class="result-count" id="c-doctors"></p>
+  <p class="no-results" id="e-doctors" hidden></p>
+
+  <div class="filter">
+    <input type="radio" name="mode" id="f-all" checked>
+    <input type="radio" name="mode" id="f-online">
+    <input type="radio" name="mode" id="f-home">
+    <input type="radio" name="mode" id="f-hospital">
+
+    <div class="tabs">
+      <label for="f-all">All doctors</label>
+      <label for="f-online">Online</label>
+      <label for="f-home">Home visit</label>
+      <label for="f-hospital">At hospital</label>
+    </div>
+
+    <div class="grid">
+      <div class="doctor online home hospital">
+        <div class="doctor-top">
+          <div class="avatar tint-1">MK</div>
+          <div>
+            <h3>Dr. Meera Kapoor</h3>
+            <p class="muted">General Physician</p>
+            <p class="muted">14 years experience &middot; Rated <b class="rate">&#9733; 4.9</b>/5</p>
+          </div>
+        </div>
+        <p><b>Credentials</b><br>MBBS, MD Medicine, AIIMS Delhi</p>
+        <p><b>Past experience</b><br>Former registrar at Safdarjung Hospital; 9 years running a family clinic</p>
+        <p><b>Clinic hours</b><br>Mon to Sat, 9:00 am to 5:00 pm</p>
+        <div><span class="pill">Ayushman Bharat</span><span class="pill">Star Health</span></div>
+        <div><span class="pill pill-blue">Online video</span><span class="pill pill-blue">Doctor visits me</span><span class="pill pill-blue">At the hospital</span></div>
+        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>500</b><a class="btn" href="#booking">Book appointment</a></div>
+      </div>
+
+      <div class="doctor online home">
+        <div class="doctor-top">
+          <div class="avatar tint-2">AR</div>
+          <div>
+            <h3>Dr. Arjun Rao</h3>
+            <p class="muted">General Physician</p>
+            <p class="muted">8 years experience &middot; Rated <b class="rate">&#9733; 4.7</b>/5</p>
+          </div>
+        </div>
+        <p><b>Credentials</b><br>MBBS, DNB Family Medicine</p>
+        <p><b>Past experience</b><br>6 years in emergency and fever clinics at a district hospital</p>
+        <p><b>Clinic hours</b><br>Mon to Fri, 11:00 am to 7:00 pm</p>
+        <div><span class="pill">HDFC ERGO</span><span class="pill">Niva Bupa</span></div>
+        <div><span class="pill pill-blue">Online video</span><span class="pill pill-blue">Doctor visits me</span></div>
+        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>400</b><a class="btn" href="#booking">Book appointment</a></div>
+      </div>
+
+      <div class="doctor online hospital">
+        <div class="doctor-top">
+          <div class="avatar tint-3">SV</div>
+          <div>
+            <h3>Dr. Sanjay Verma</h3>
+            <p class="muted">Cardiologist</p>
+            <p class="muted">21 years experience &middot; Rated <b class="rate">&#9733; 4.9</b>/5</p>
+          </div>
+        </div>
+        <p><b>Credentials</b><br>MBBS, DM Cardiology, PGIMER</p>
+        <p><b>Past experience</b><br>Led the cath lab at a 400-bed hospital; over 5,000 angioplasties</p>
+        <p><b>Clinic hours</b><br>Mon, Wed, Fri, 10:00 am to 4:00 pm</p>
+        <div><span class="pill">Ayushman Bharat</span><span class="pill">ICICI Lombard</span></div>
+        <div><span class="pill pill-blue">Online video</span><span class="pill pill-blue">At the hospital</span></div>
+        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>900</b><a class="btn" href="#booking">Book appointment</a></div>
+      </div>
+
+      <div class="doctor online hospital">
+        <div class="doctor-top">
+          <div class="avatar tint-4">IN</div>
+          <div>
+            <h3>Dr. Isha Nair</h3>
+            <p class="muted">Dermatologist</p>
+            <p class="muted">11 years experience &middot; Rated <b class="rate">&#9733; 4.8</b>/5</p>
+          </div>
+        </div>
+        <p><b>Credentials</b><br>MBBS, MD Dermatology, Maulana Azad</p>
+        <p><b>Past experience</b><br>Skin and allergy specialist; 7 years at a teaching hospital OPD</p>
+        <p><b>Clinic hours</b><br>Tue to Sat, 10:00 am to 5:00 pm</p>
+        <div><span class="pill">Star Health</span><span class="pill">Niva Bupa</span></div>
+        <div><span class="pill pill-blue">Online video</span><span class="pill pill-blue">At the hospital</span></div>
+        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>700</b><a class="btn" href="#booking">Book appointment</a></div>
+      </div>
+
+      <div class="doctor online home hospital">
+        <div class="doctor-top">
+          <div class="avatar tint-1">FA</div>
+          <div>
+            <h3>Dr. Farhan Ali</h3>
+            <p class="muted">Gastroenterologist</p>
+            <p class="muted">13 years experience &middot; Rated <b class="rate">&#9733; 4.8</b>/5</p>
+          </div>
+        </div>
+        <p><b>Credentials</b><br>MBBS, MD, DM Gastroenterology</p>
+        <p><b>Past experience</b><br>Performed 3,000+ endoscopies; ex-consultant at a liver institute</p>
+        <p><b>Clinic hours</b><br>Mon to Sat, 9:30 am to 3:30 pm</p>
+        <div><span class="pill">HDFC ERGO</span><span class="pill">Star Health</span></div>
+        <div><span class="pill pill-blue">Online video</span><span class="pill pill-blue">Doctor visits me</span><span class="pill pill-blue">At the hospital</span></div>
+        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>800</b><a class="btn" href="#booking">Book appointment</a></div>
+      </div>
+
+      <div class="doctor online hospital">
+        <div class="doctor-top">
+          <div class="avatar tint-2">RS</div>
+          <div>
+            <h3>Dr. Ritu Sharma</h3>
+            <p class="muted">Orthopedic Surgeon</p>
+            <p class="muted">17 years experience &middot; Rated <b class="rate">&#9733; 4.9</b>/5</p>
+          </div>
+        </div>
+        <p><b>Credentials</b><br>MBBS, MS Orthopaedics, AIIMS Delhi</p>
+        <p><b>Past experience</b><br>Joint replacement and sports injury surgeon; 2,000+ operations</p>
+        <p><b>Clinic hours</b><br>Mon to Fri, 12:00 pm to 6:00 pm</p>
+        <div><span class="pill">Ayushman Bharat</span><span class="pill">ICICI Lombard</span></div>
+        <div><span class="pill pill-blue">Online video</span><span class="pill pill-blue">At the hospital</span></div>
+        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>850</b><a class="btn" href="#booking">Book appointment</a></div>
+      </div>
+
+      <div class="doctor online hospital">
+        <div class="doctor-top">
+          <div class="avatar tint-3">KM</div>
+          <div>
+            <h3>Dr. Kabir Menon</h3>
+            <p class="muted">Neurologist</p>
+            <p class="muted">16 years experience &middot; Rated <b class="rate">&#9733; 4.8</b>/5</p>
+          </div>
+        </div>
+        <p><b>Credentials</b><br>MBBS, DM Neurology, NIMHANS</p>
+        <p><b>Past experience</b><br>Headache and stroke specialist; 10 years in a neuro ICU</p>
+        <p><b>Clinic hours</b><br>Tue to Sat, 11:00 am to 5:00 pm</p>
+        <div><span class="pill">Niva Bupa</span><span class="pill">HDFC ERGO</span></div>
+        <div><span class="pill pill-blue">Online video</span><span class="pill pill-blue">At the hospital</span></div>
+        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>850</b><a class="btn" href="#booking">Book appointment</a></div>
+      </div>
+
+      <div class="doctor online home hospital">
+        <div class="doctor-top">
+          <div class="avatar tint-1">AD</div>
+          <div>
+            <h3>Dr. Anjali Deshmukh</h3>
+            <p class="muted">Pediatrician</p>
+            <p class="muted">12 years experience &middot; Rated <b class="rate">&#9733; 4.9</b>/5</p>
+          </div>
+        </div>
+        <p><b>Credentials</b><br>MBBS, MD Pediatrics, KGMU Lucknow</p>
+        <p><b>Past experience</b><br>Newborn and vaccination care; 7 years in a children's hospital</p>
+        <p><b>Clinic hours</b><br>Mon to Sat, 10:00 am to 6:00 pm</p>
+        <div><span class="pill">Star Health</span><span class="pill">Niva Bupa</span></div>
+        <div><span class="pill pill-blue">Online video</span><span class="pill pill-blue">Doctor visits me</span><span class="pill pill-blue">At the hospital</span></div>
+        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>600</b><a class="btn" href="#booking">Book appointment</a></div>
+      </div>
+
+      <div class="doctor online hospital">
+        <div class="doctor-top">
+          <div class="avatar tint-2">RM</div>
+          <div>
+            <h3>Dr. Rohan Mehta</h3>
+            <p class="muted">Pediatrician</p>
+            <p class="muted">9 years experience &middot; Rated <b class="rate">&#9733; 4.7</b>/5</p>
+          </div>
+        </div>
+        <p><b>Credentials</b><br>MBBS, DNB Pediatrics, Grant Medical College</p>
+        <p><b>Past experience</b><br>Child nutrition and growth specialist; ex-registrar at a city hospital</p>
+        <p><b>Clinic hours</b><br>Mon to Fri, 9:00 am to 4:00 pm</p>
+        <div><span class="pill">Ayushman Bharat</span><span class="pill">HDFC ERGO</span></div>
+        <div><span class="pill pill-blue">Online video</span><span class="pill pill-blue">At the hospital</span></div>
+        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>550</b><a class="btn" href="#booking">Book appointment</a></div>
+      </div>
+
+      <div class="doctor online hospital">
+        <div class="doctor-top">
+          <div class="avatar tint-3">PB</div>
+          <div>
+            <h3>Dr. Priya Banerjee</h3>
+            <p class="muted">Gynecologist</p>
+            <p class="muted">15 years experience &middot; Rated <b class="rate">&#9733; 4.9</b>/5</p>
+          </div>
+        </div>
+        <p><b>Credentials</b><br>MBBS, MS Obstetrics and Gynecology, AIIMS Delhi</p>
+        <p><b>Past experience</b><br>High-risk pregnancy care; 8 years in a maternity centre</p>
+        <p><b>Clinic hours</b><br>Mon to Sat, 10:00 am to 5:00 pm</p>
+        <div><span class="pill">ICICI Lombard</span><span class="pill">Star Health</span></div>
+        <div><span class="pill pill-blue">Online video</span><span class="pill pill-blue">At the hospital</span></div>
+        <div class="doctor-foot"><b class="fee"><small>&#8377;</small>800</b><a class="btn" href="#booking">Book appointment</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="page" id="hospitals">
+
+<section>
+  <h2>Our hospitals</h2>
+  <p class="subtitle">Choose a city, or search by hospital name, area or PIN code.</p>
+
+  <div class="hospital-banner">
+    <div class="hospital-banner-caption">Partnered multi-specialty hospitals equipped with 24/7 Emergency, Trauma ICU, and Surgical theatres.</div>
+  </div>
+
+  <div class="search"><input type="search" id="q-hospitals" placeholder="Search by name, area, PIN code or service"></div>
+  <div class="city-pick"><label for="h-city">City</label> <select id="h-city"><option value="">All cities</option><option>New Delhi</option><option>Mumbai</option><option>Bengaluru</option><option>Chennai</option><option>Kolkata</option><option>Hyderabad</option><option>Pune</option></select></div>
+  <p class="result-count" id="c-hospitals"></p>
+  <p class="no-results" id="e-hospitals" hidden></p>
+
+  <div class="grid">
+    <div class="box" data-city="New Delhi">
+      <h3>CareBridge City Hospital</h3>
+      <p class="muted">Plot 12, Main Road, Saket, New Delhi 110017</p>
+      <div><span class="pill">Emergency</span><span class="pill">Surgery</span><span class="pill">ICU</span></div>
+      <a class="btn map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Saket%2C+New+Delhi+110017" target="_blank" rel="noopener" aria-label="View area on map" title="View area on map"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></a>
+    </div>
+    <div class="box" data-city="Mumbai">
+      <h3>Banyan Medical Centre</h3>
+      <p class="muted">Plot 47, Main Road, Andheri West, Mumbai 400053</p>
+      <div><span class="pill">Emergency</span><span class="pill">Surgery</span></div>
+      <a class="btn map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Andheri+West%2C+Mumbai+400053" target="_blank" rel="noopener" aria-label="View area on map" title="View area on map"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></a>
+    </div>
+    <div class="box" data-city="Bengaluru">
+      <h3>Lakeview Hospital</h3>
+      <p class="muted">Plot 82, Main Road, Indiranagar, Bengaluru 560038</p>
+      <div><span class="pill">Emergency</span><span class="pill">Clinic</span></div>
+      <a class="btn map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Indiranagar%2C+Bengaluru+560038" target="_blank" rel="noopener" aria-label="View area on map" title="View area on map"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></a>
+    </div>
+    <div class="box" data-city="Chennai">
+      <h3>Sapphire Institute of Medical Sciences</h3>
+      <p class="muted">Plot 37, Main Road, Adyar, Chennai 600020</p>
+      <div><span class="pill">Emergency</span><span class="pill">ICU</span><span class="pill">Clinic</span></div>
+      <a class="btn map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Adyar%2C+Chennai+600020" target="_blank" rel="noopener" aria-label="View area on map" title="View area on map"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></a>
+    </div>
+    <div class="box" data-city="Kolkata">
+      <h3>Willow Health Centre</h3>
+      <p class="muted">Plot 72, Main Road, Salt Lake, Kolkata 700091</p>
+      <div><span class="pill">Surgery</span><span class="pill">Clinic</span></div>
+      <a class="btn map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Salt+Lake%2C+Kolkata+700091" target="_blank" rel="noopener" aria-label="View area on map" title="View area on map"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></a>
+    </div>
+    <div class="box" data-city="Hyderabad">
+      <h3>Tulip Multispecialty Hospital</h3>
+      <p class="muted">Plot 27, Main Road, Banjara Hills, Hyderabad 500034</p>
+      <div><span class="pill">Emergency</span><span class="pill">Surgery</span><span class="pill">ICU</span></div>
+      <a class="btn map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Banjara+Hills%2C+Hyderabad+500034" target="_blank" rel="noopener" aria-label="View area on map" title="View area on map"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></a>
+    </div>
+    <div class="box" data-city="Pune">
+      <h3>Ashoka Medical Centre</h3>
+      <p class="muted">Plot 62, Main Road, Kothrud, Pune 411038</p>
+      <div><span class="pill">Emergency</span><span class="pill">Surgery</span></div>
+      <a class="btn map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kothrud%2C+Pune+411038" target="_blank" rel="noopener" aria-label="View area on map" title="View area on map"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="page" id="medicines">
+
+<section>
+  <h2>Your medicines</h2>
+  <p class="subtitle">Open a condition to see the medicines a doctor may advise. Tick each one when you have taken it.</p>
+  <p><button type="button" class="btn" id="g-jump">Browse all generic medicines</button></p>
+
+  <div class="search"><input type="search" id="q-medicines" placeholder="Search medicines by name or condition"></div>
+  <p class="result-count" id="c-medicines"></p>
+  <p class="no-results" id="e-medicines" hidden></p>
+
+  <details class="med-group" open>
+    <summary><span>Viral fever or flu</span><span class="muted">General Physician</span></summary>
+    <ul class="med-list">
+      <li><label><input type="checkbox"><span class="med-name">Paracetamol 500 mg<small>1 tablet if fever is high, up to 3 a day</small></span><span class="pill pill-blue">After food</span></label></li>
+      <li><label><input type="checkbox"><span class="med-name">Cetirizine 10 mg<small>1 tablet for 3 days</small></span><span class="pill pill-blue">Night</span></label></li>
+      <li><label><input type="checkbox"><span class="med-name">ORS sachet<small>1 glass whenever you feel weak</small></span><span class="pill pill-blue">All day</span></label></li>
+    </ul>
+  </details>
+
+  <details class="med-group">
+    <summary><span>Chest pain or breathing trouble</span><span class="muted">Cardiologist</span></summary>
+    <ul class="med-list">
+      <li><label><input type="checkbox"><span class="med-name">Aspirin 75 mg<small>Only as your doctor directs</small></span><span class="pill pill-blue">Morning</span></label></li>
+      <li><label><input type="checkbox"><span class="med-name">Atorvastatin 10 mg<small>1 tablet daily</small></span><span class="pill pill-blue">Night</span></label></li>
+    </ul>
+    <p class="note">Procedure the doctor may advise: angiography or angioplasty.</p>
+  </details>
+
+  <details class="med-group">
+    <summary><span>Skin rash or allergy</span><span class="muted">Dermatologist</span></summary>
+    <ul class="med-list">
+      <li><label><input type="checkbox"><span class="med-name">Cetirizine 10 mg<small>1 tablet for 5 days</small></span><span class="pill pill-blue">Night</span></label></li>
+      <li><label><input type="checkbox"><span class="med-name">Calamine lotion<small>Apply twice a day</small></span><span class="pill pill-blue">Morning and night</span></label></li>
+      <li><label><input type="checkbox"><span class="med-name">Moisturiser<small>Apply after bathing</small></span><span class="pill pill-blue">After bath</span></label></li>
+    </ul>
+  </details>
+
+  <details class="med-group">
+    <summary><span>Stomach or digestion problem</span><span class="muted">Gastroenterologist</span></summary>
+    <ul class="med-list">
+      <li><label><input type="checkbox"><span class="med-name">Pantoprazole 40 mg<small>1 tablet daily for 7 days</small></span><span class="pill pill-blue">Before breakfast</span></label></li>
+      <li><label><input type="checkbox"><span class="med-name">ORS sachet<small>After each loose stool</small></span><span class="pill pill-blue">All day</span></label></li>
+      <li><label><input type="checkbox"><span class="med-name">Probiotic sachet<small>Once a day</small></span><span class="pill pill-blue">After lunch</span></label></li>
+    </ul>
+  </details>
+
+  <details class="med-group">
+    <summary><span>Joint, bone or back pain</span><span class="muted">Orthopedic Surgeon</span></summary>
+    <ul class="med-list">
+      <li><label><input type="checkbox"><span class="med-name">Diclofenac gel<small>Apply twice a day</small></span><span class="pill pill-blue">Morning and night</span></label></li>
+      <li><label><input type="checkbox"><span class="med-name">Calcium with Vitamin D3<small>1 tablet daily</small></span><span class="pill pill-blue">After lunch</span></label></li>
+    </ul>
+    <p class="note">Procedure the doctor may advise: arthroscopy or fracture fixation.</p>
+  </details>
+
+  <details class="med-group">
+    <summary><span>Headache or dizziness</span><span class="muted">Neurologist</span></summary>
+    <ul class="med-list">
+      <li><label><input type="checkbox"><span class="med-name">Paracetamol 500 mg<small>1 tablet if pain is bad, up to 3 a day</small></span><span class="pill pill-blue">After food</span></label></li>
+      <li><label><input type="checkbox"><span class="med-name">Magnesium 200 mg<small>1 tablet daily</small></span><span class="pill pill-blue">Night</span></label></li>
+    </ul>
+  </details>
+
+  <h2 id="generic-list" class="gen-head">Generic medicine finder</h2>
+  <p class="subtitle">Search by medicine or health problem, then narrow the list. For information only: ask a doctor or pharmacist before taking any medicine.</p>
+  <div class="search"><input type="search" id="g-q" placeholder="Try paracetamol, acidity or diabetes"></div>
+  <div class="gen-filters">
+    <label>Category <select id="g-cat"><option value="">All categories</option><option>Pain and fever</option><option>Cold, cough and allergy</option><option>Stomach and digestion</option><option>Antibiotics and anti-infectives</option><option>Diabetes</option><option>Heart and blood pressure</option><option>Asthma and breathing</option><option>Vitamins and supplements</option><option>Thyroid and hormones</option></select></label>
+    <label>Type <select id="g-form"><option value="">All types</option><option>Tablet</option><option>Capsule</option><option>Inhaler</option><option>Injection</option><option>Powder or sachet</option></select></label>
+    <label>Prescription <select id="g-rx"><option value="">Any</option><option value="0">Usually without prescription</option><option value="1">Prescription needed</option></select></label>
+    <button type="button" class="btn" id="g-reset">Clear filters</button>
+  </div>
+  <p class="result-count" id="g-count"></p>
+  <p class="no-results" id="g-empty" hidden>No medicines match. Try another word or clear the filters.</p>
+  <ul class="grid gen-grid">
+    <li class="box gen" data-cat="Heart and blood pressure" data-form="Tablet" data-rx="1" data-words="amlodipine high blood pressure heart and blood pressure bp hypertension cholesterol chest"><h3>Amlodipine</h3><p>High blood pressure</p><p class="muted">Heart and blood pressure &middot; Tablet</p><span class="pill">Prescription needed</span></li>
+    <li class="box gen" data-cat="Antibiotics and anti-infectives" data-form="Capsule" data-rx="1" data-words="amoxicillin bacterial infections antibiotics and anti-infectives infection bacteria worms fungus virus"><h3>Amoxicillin</h3><p>Bacterial infections</p><p class="muted">Antibiotics and anti-infectives &middot; Capsule</p><span class="pill">Prescription needed</span></li>
+    <li class="box gen" data-cat="Pain and fever" data-form="Tablet" data-rx="1" data-words="aspirin pain or low-dose heart care pain and fever headache body ache toothache"><h3>Aspirin</h3><p>Pain or low-dose heart care</p><p class="muted">Pain and fever &middot; Tablet</p><span class="pill">Prescription needed</span></li>
+    <li class="box gen" data-cat="Heart and blood pressure" data-form="Tablet" data-rx="1" data-words="atorvastatin high cholesterol heart and blood pressure bp hypertension cholesterol chest"><h3>Atorvastatin</h3><p>High cholesterol</p><p class="muted">Heart and blood pressure &middot; Tablet</p><span class="pill">Prescription needed</span></li>
+    <li class="box gen" data-cat="Antibiotics and anti-infectives" data-form="Tablet" data-rx="1" data-words="azithromycin throat and chest infections antibiotics and anti-infectives infection bacteria worms fungus virus"><h3>Azithromycin</h3><p>Throat and chest infections</p><p class="muted">Antibiotics and anti-infectives &middot; Tablet</p><span class="pill">Prescription needed</span></li>
+    <li class="box gen" data-cat="Cold, cough and allergy" data-form="Tablet" data-rx="0" data-words="cetirizine sneezing and allergy cold, cough and allergy runny nose sneezing itching"><h3>Cetirizine</h3><p>Sneezing and allergy</p><p class="muted">Cold, cough and allergy &middot; Tablet</p><span class="pill pill-blue">Usually without prescription</span></li>
+    <li class="box gen" data-cat="Pain and fever" data-form="Tablet" data-rx="1" data-words="ibuprofen pain and swelling pain and fever headache body ache toothache"><h3>Ibuprofen</h3><p>Pain and swelling</p><p class="muted">Pain and fever &middot; Tablet</p><span class="pill">Prescription needed</span></li>
+    <li class="box gen" data-cat="Diabetes" data-form="Injection" data-rx="1" data-words="insulin (human) diabetes diabetes sugar blood glucose"><h3>Insulin (human)</h3><p>Diabetes</p><p class="muted">Diabetes &middot; Injection</p><span class="pill">Prescription needed</span></li>
+    <li class="box gen" data-cat="Thyroid and hormones" data-form="Tablet" data-rx="1" data-words="levothyroxine underactive thyroid thyroid and hormones steroid periods"><h3>Levothyroxine</h3><p>Underactive thyroid</p><p class="muted">Thyroid and hormones &middot; Tablet</p><span class="pill">Prescription needed</span></li>
+    <li class="box gen" data-cat="Diabetes" data-form="Tablet" data-rx="1" data-words="metformin type 2 diabetes diabetes sugar blood glucose"><h3>Metformin</h3><p>Type 2 diabetes</p><p class="muted">Diabetes &middot; Tablet</p><span class="pill">Prescription needed</span></li>
+    <li class="box gen" data-cat="Stomach and digestion" data-form="Powder or sachet" data-rx="0" data-words="ors fluid loss from diarrhoea stomach and digestion acidity gas vomiting loose motion constipation"><h3>ORS</h3><p>Fluid loss from diarrhoea</p><p class="muted">Stomach and digestion &middot; Powder or sachet</p><span class="pill pill-blue">Usually without prescription</span></li>
+    <li class="box gen" data-cat="Stomach and digestion" data-form="Tablet" data-rx="1" data-words="pantoprazole acidity and reflux stomach and digestion acidity gas vomiting loose motion constipation"><h3>Pantoprazole</h3><p>Acidity and reflux</p><p class="muted">Stomach and digestion &middot; Tablet</p><span class="pill">Prescription needed</span></li>
+    <li class="box gen" data-cat="Pain and fever" data-form="Tablet" data-rx="0" data-words="paracetamol fever and mild pain pain and fever headache body ache toothache"><h3>Paracetamol</h3><p>Fever and mild pain</p><p class="muted">Pain and fever &middot; Tablet</p><span class="pill pill-blue">Usually without prescription</span></li>
+    <li class="box gen" data-cat="Asthma and breathing" data-form="Inhaler" data-rx="1" data-words="salbutamol inhaler quick relief of wheeze asthma and breathing wheeze lungs copd"><h3>Salbutamol inhaler</h3><p>Quick relief of wheeze</p><p class="muted">Asthma and breathing &middot; Inhaler</p><span class="pill">Prescription needed</span></li>
+    <li class="box gen" data-cat="Vitamins and supplements" data-form="Powder or sachet" data-rx="0" data-words="vitamin d3 vitamin d deficiency vitamins and supplements weakness deficiency nutrition"><h3>Vitamin D3</h3><p>Vitamin D deficiency</p><p class="muted">Vitamins and supplements &middot; Powder or sachet</p><span class="pill pill-blue">Usually without prescription</span></li>
+  </ul>
+</section>
+
+</div>
+
+<div class="page" id="bridgebot">
+
+<section>
+  <div class="chat-page">
+    <h2>BridgeBot, your care assistant</h2>
+    <p class="subtitle">Tell BridgeBot how you feel and she will point you to the right specialist.</p>
+<div class="chat chat-live">
+      <div class="chat-head">
+        <div>BridgeBot, Care Assistant<small>AI nurse assistant</small></div>
+        <span class="construction-tag" id="bot-status">Basic mode</span>
+      </div>
+      <div class="chat-body" id="bot-body" aria-live="polite">
+        <div class="bubble">Hello, I am BridgeBot. How are you feeling today?</div>
+      </div>
+      <div class="chat-chips" id="bot-chips">
+        <button type="button" data-say="I have a fever and cough">Fever and cough</button>
+        <button type="button" data-say="I have chest pain">Chest pain</button>
+        <button type="button" data-say="I have a skin rash that itches">Skin rash</button>
+        <button type="button" data-say="I have a headache and feel dizzy">Headache</button>
+      </div>
+      <form class="chat-input" id="bot-form" autocomplete="off">
+        <input type="text" id="bot-input" placeholder="Type how you feel..." maxlength="500" aria-label="Type how you feel">
+        <button class="btn" id="bot-send" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</div>
+
+</main>
+
+<a class="totop" href="#">Back to top</a>
+<footer>
+  <div class="foot-cols">
+    <div><h3>CareBridge</h3><p>Connecting people to better healthcare, online, at home and at the hospital.</p></div>
+    <div><h3>Find care</h3><a href="#doctors">Find a doctor</a><a href="#hospitals">Hospitals near you</a><a href="#medicines">Your medicines</a><a href="#bridgebot">BridgeBot AI</a></div>
+    <div><h3>Help</h3><a href="#booking">Book appointment</a></div>
+    <div><h3>Emergency</h3><a href="#ambulance">Request ambulance</a><a href="tel:112">Call 112</a></div>
+  </div>
+</footer>
+
+<div class="modal" id="booking">
+  <div class="modal-box">
+    <h3>Book an appointment</h3>
+    <label for="b-doc">Doctor</label>
+    <select id="b-doc"><option>Dr. Meera Kapoor (General Physician)</option><option>Dr. Arjun Rao (General Physician)</option><option>Dr. Sanjay Verma (Cardiologist)</option><option>Dr. Isha Nair (Dermatologist)</option><option>Dr. Farhan Ali (Gastroenterologist)</option><option>Dr. Ritu Sharma (Orthopedic Surgeon)</option><option>Dr. Kabir Menon (Neurologist)</option><option>Dr. Anjali Deshmukh (Pediatrician)</option><option>Dr. Rohan Mehta (Pediatrician)</option><option>Dr. Priya Banerjee (Gynecologist)</option></select>
+    <label for="b-mode">How would you like to meet?</label>
+    <select id="b-mode"><option>Online video</option><option>Doctor visits me</option><option>At the hospital</option></select>
+    <label for="b-time">Pick a time</label>
+    <select id="b-time"><option>Today, 5:30 pm</option><option>Tomorrow, 10:00 am</option><option>Tomorrow, 4:15 pm</option></select>
+    <label for="b-name">Your name</label>
+    <input type="text" id="b-name" placeholder="Enter your full name">
+    <p class="login-error" id="b-err" hidden></p>
+    <div class="row">
+      <button class="btn" type="button" id="b-confirm">Confirm appointment</button>
+      <a class="btn btn-outline" href="#">Cancel</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="booked">
+  <div class="modal-box">
+    <h3>Appointment booked</h3>
+    <p id="booked-summary">Your details have been sent to the doctor. Please rest until your appointment.</p>
+    <div class="row"><a class="btn" href="#">Close</a></div>
+  </div>
+</div>
+
+<div class="modal" id="ambulance">
+  <div class="modal-box">
+    <h3>&#128657; Ambulance request</h3>
+    <ul class="check-list">
+      <li>Your location is shared</li>
+      <li>Patient details are sent to the nearest emergency hospital</li>
+      <li>Estimated arrival: <b>9 minutes</b></li>
+    </ul>
+    <p>Stay calm and keep still. If the person is unconscious or not breathing, call 112 right now.</p>
+    <p class="muted">For the fastest help, call 112 now.</p>
+    <div class="row">
+      <a class="btn btn-emergency" href="tel:112">Call 112</a>
+      <a class="btn btn-outline" href="#">Close</a>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
