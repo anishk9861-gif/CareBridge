@@ -12,8 +12,6 @@
 
 <body>
 
-
-
 <header>
   <a class="logo" href="#home">
     <svg viewBox="-36 -36 72 72">
@@ -27,7 +25,6 @@
     <a href="#doctors">Doctors</a>
     <a href="#hospitals">Hospitals</a>
     <a href="#medicines">Medicines</a>
-    <a href="#bridgebot">BridgeBot AI</a>
   </nav>
   <div class="header-actions">
     <a class="btn btn-emergency" href="#ambulance">Emergency</a>
@@ -83,7 +80,7 @@
   </div>
 
   <ol class="steps">
-    <li><span class="step-no">1</span><div class="step-txt"><b>Share your symptoms</b><span>Our care assistant will gather the details a doctor needs.</span></div></li>
+    <li><span class="step-no">1</span><div class="step-txt"><b>Search by symptom</b><span>Enter how you feel to find the right medical specialty.</span></div></li>
     <li><span class="step-no">2</span><div class="step-txt"><b>Consult the right specialist</b><span>Compare verified doctors and book an appointment.</span></div></li>
     <li><span class="step-no">3</span><div class="step-txt"><b>Follow your care plan</b><span>Prescribed medicines and next steps in one place.</span></div></li>
   </ol>
@@ -157,21 +154,6 @@
       <div class="doctor">
         <div class="doctor-top"><div class="avatar tint-4">IN</div><div><h3>Dr. Isha Nair</h3><p class="muted">Dermatologist</p><p class="muted">11 years experience &middot; Rated <b class="rate">&#9733; 4.8</b>/5</p></div></div>
         <div class="doctor-foot"><b class="fee"><small>&#8377;</small>700</b><a class="btn" href="#booking">Book appointment</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="hp">
-  <div class="hp-wrap hp-bare">
-    <div class="sos">
-      <div>
-        <h2>In an emergency, don&rsquo;t wait</h2>
-        <p>Chest pain, trouble breathing, heavy bleeding or loss of consciousness need help right now. Request an ambulance or call 112.</p>
-      </div>
-      <div class="row">
-        <a class="btn btn-emergency" href="#ambulance">Request ambulance</a>
-        <a class="btn btn-outline" href="tel:112">Call 112</a>
       </div>
     </div>
   </div>
@@ -290,11 +272,6 @@
         <div class="faq-a"><div class="faq-a-inner"><p>Each doctor sets their own fee, and it is shown in rupees on their profile before you book.</p></div></div>
       </div>
       <div class="faq-item">
-        <input type="checkbox" id="faq-4" class="faq-check">
-        <label for="faq-4" class="faq-q"><span>Is BridgeBot a doctor?</span><span class="faq-toggle"></span></label>
-        <div class="faq-a"><div class="faq-a-inner"><p>No. BridgeBot is an AI care assistant that will ask about your symptoms and point you to the right type of specialist. She does not diagnose.</p></div></div>
-      </div>
-      <div class="faq-item">
         <input type="checkbox" id="faq-5" class="faq-check">
         <label for="faq-5" class="faq-q"><span>What should I do in an emergency?</span><span class="faq-toggle"></span></label>
         <div class="faq-a"><div class="faq-a-inner"><p>Call 112 straight away, or use the Emergency button to request an ambulance. Emergency support is available 24 hours.</p></div></div>
@@ -307,7 +284,7 @@
       <div class="faq-item">
         <input type="checkbox" id="faq-7" class="faq-check">
         <label for="faq-7" class="faq-q"><span>How do I find the right specialist if I am not sure?</span><span class="faq-toggle"></span></label>
-        <div class="faq-a"><div class="faq-a-inner"><p>Search by symptom on the home page or the Doctors tab, for example fever or skin rash, or browse the specialties list. You can also open the BridgeBot AI page and describe how you feel.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Search by symptom on the home page or the Doctors tab, for example fever or skin rash, or browse the specialties list.</p></div></div>
       </div>
       <div class="faq-item">
         <input type="checkbox" id="faq-8" class="faq-check">
@@ -325,15 +302,6 @@
         <div class="faq-a"><div class="faq-a-inner"><p>Open the Hospitals tab to see partner hospitals with their distance, services such as ICU and surgery, and a Get directions button.</p></div></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="cta">
-  <h2>Ready to see a doctor?</h2>
-  <p>Choose a verified specialist and book in a few taps.</p>
-  <div class="hero-actions">
-    <a class="btn btn-dark" href="#booking">Book appointment</a>
-    <a class="btn btn-ghost" href="#doctors">Find a doctor</a>
   </div>
 </section>
 
@@ -372,6 +340,17 @@
       <label for="f-online">Online</label>
       <label for="f-home">Home visit</label>
       <label for="f-hospital">At hospital</label>
+      <div class="doc-sort">
+        <label for="d-sort">Sort by</label>
+        <select id="d-sort">
+          <option value="default">Recommended</option>
+          <option value="rating-desc">Rating: High to Low</option>
+          <option value="fee-asc">Fee: Low to High</option>
+          <option value="fee-desc">Fee: High to Low</option>
+          <option value="exp-desc">Experience: Most Experienced</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+      </div>
     </div>
 
     <div class="grid">
@@ -710,43 +689,13 @@
 
 </div>
 
-<div class="page" id="bridgebot">
-
-<section>
-  <div class="chat-page">
-    <h2>BridgeBot, your care assistant</h2>
-    <p class="subtitle">Tell BridgeBot how you feel and she will point you to the right specialist.</p>
-<div class="chat chat-live">
-      <div class="chat-head">
-        <div>BridgeBot, Care Assistant<small>AI nurse assistant</small></div>
-        <span class="construction-tag" id="bot-status">Basic mode</span>
-      </div>
-      <div class="chat-body" id="bot-body" aria-live="polite">
-        <div class="bubble">Hello, I am BridgeBot. How are you feeling today?</div>
-      </div>
-      <div class="chat-chips" id="bot-chips">
-        <button type="button" data-say="I have a fever and cough">Fever and cough</button>
-        <button type="button" data-say="I have chest pain">Chest pain</button>
-        <button type="button" data-say="I have a skin rash that itches">Skin rash</button>
-        <button type="button" data-say="I have a headache and feel dizzy">Headache</button>
-      </div>
-      <form class="chat-input" id="bot-form" autocomplete="off">
-        <input type="text" id="bot-input" placeholder="Type how you feel..." maxlength="500" aria-label="Type how you feel">
-        <button class="btn" id="bot-send" type="submit">Send</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-</div>
-
 </main>
 
 <a class="totop" href="#">Back to top</a>
 <footer>
   <div class="foot-cols">
     <div><h3>CareBridge</h3><p>Connecting people to better healthcare, online, at home and at the hospital.</p></div>
-    <div><h3>Find care</h3><a href="#doctors">Find a doctor</a><a href="#hospitals">Hospitals near you</a><a href="#medicines">Your medicines</a><a href="#bridgebot">BridgeBot AI</a></div>
+    <div><h3>Find care</h3><a href="#doctors">Find a doctor</a><a href="#hospitals">Hospitals near you</a><a href="#medicines">Your medicines</a></div>
     <div><h3>Help</h3><a href="#booking">Book appointment</a></div>
     <div><h3>Emergency</h3><a href="#ambulance">Request ambulance</a><a href="tel:112">Call 112</a></div>
   </div>
@@ -796,7 +745,6 @@
   </div>
 </div>
 
-<script src="config.js"></script>
 <script src="script.js"></script>
 </body>
-</html>    
+</html>
