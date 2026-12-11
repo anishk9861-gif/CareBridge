@@ -1,6 +1,4 @@
-/* CareBridge JavaScript. Every part does ONE job. */
 
-/* ---------- Small helpers ---------- */
 function byId(id) { return document.getElementById(id); }
 function getAll(selector) { return Array.from(document.querySelectorAll(selector)); }
 
@@ -155,8 +153,9 @@ function searchDoctors() {
     });
     card.hidden = !matches(text, typed);
   });
-  var label = typed || (mode === 'online' ? 'Online' : mode === 'home' ? 'Home visit' : mode === 'hospital' ? 'At hospital' : '');
-  showCount('doctors', 'doctors', cards, label, 'Try a name, a specialty like Cardiologist, or a symptom like fever.', function (card) {
+  var modeLabel = mode === 'online' ? 'Online' : mode === 'home' ? 'Home visit' : mode === 'hospital' ? 'At hospital' : '';
+  var label = typed && modeLabel ? typed + ' (' + modeLabel + ')' : (typed || modeLabel);
+  showCount('doctors', 'doctors', cards, label, 'Try another name, specialty, symptom, or switch the filter to All doctors.', function (card) {
     return !card.hidden && (!mode || card.classList.contains(mode));
   });
 }
@@ -366,17 +365,49 @@ byId('hero-search').addEventListener('submit', function (event) {
       }
     }
   }
+  var doctorModes = {
+    'Dr. Meera Kapoor': ['Online video', 'Doctor visits me', 'At the hospital'],
+    'Dr. Arjun Rao': ['Online video', 'Doctor visits me'],
+    'Dr. Sanjay Verma': ['Online video', 'At the hospital'],
+    'Dr. Isha Nair': ['Online video', 'At the hospital'],
+    'Dr. Farhan Ali': ['Online video', 'Doctor visits me', 'At the hospital'],
+    'Dr. Ritu Sharma': ['Online video', 'At the hospital'],
+    'Dr. Kabir Menon': ['Online video', 'At the hospital'],
+    'Dr. Anjali Deshmukh': ['Online video', 'Doctor visits me', 'At the hospital'],
+    'Dr. Rohan Mehta': ['Online video', 'At the hospital'],
+    'Dr. Priya Banerjee': ['Online video', 'At the hospital']
+  };
+
+  function syncModes() {
+    if (!bDoc || !bMode) return;
+    var docName = bDoc.value.split(' (')[0];
+    var allowed = doctorModes[docName] || ['Online video', 'Doctor visits me', 'At the hospital'];
+    var prev = bMode.value;
+    bMode.innerHTML = '';
+    allowed.forEach(function (m) {
+      var opt = document.createElement('option');
+      opt.textContent = m;
+      bMode.appendChild(opt);
+    });
+    if (allowed.indexOf(prev) !== -1) bMode.value = prev;
+  }
+
+  if (bDoc) bDoc.addEventListener('change', syncModes);
+
   function closeAll() {
     Array.prototype.forEach.call(modals, function (m) { m.classList.remove('is-open'); });
     clearBookingErr();
   }
   function open(m) {
     closeAll();
-    if (m.id === 'booking' && bName && !bName.value.trim()) {
-      try {
-        var savedUser = localStorage.getItem('cb_user');
-        if (savedUser) bName.value = savedUser;
-      } catch (e) {}
+    if (m.id === 'booking') {
+      syncModes();
+      if (bName && !bName.value.trim()) {
+        try {
+          var savedUser = localStorage.getItem('cb_user');
+          if (savedUser) bName.value = savedUser;
+        } catch (e) {}
+      }
     }
     m.classList.add('is-open');
     var first = m.querySelector('select, input, button, .btn');
@@ -480,92 +511,214 @@ document.querySelector('.totop').addEventListener('click', function (event) {
 })();
 
 
-/* Home page: Health Tip of the Day carousel */
+/* ---------- 6. NEARBY HOSPITALS: Geolocation + Nominatim + Overpass APIs + Leaflet map ---------- */
 (function () {
-  var card = byId('htip-card');
-  var media = byId('htip-media');
-  var titleEl = byId('htip-title');
-  var descEl = byId('htip-desc');
-  var badgeEl = byId('htip-badge');
-  var prevBtn = byId('htip-prev');
-  var nextBtn = byId('htip-next');
-  var dotsWrap = byId('htip-dots');
-  if (!card || !media || !titleEl || !descEl || !badgeEl || !prevBtn || !nextBtn || !dotsWrap) return;
+  var statusEl = byId('near-status');
+  var listEl = byId('near-list');
+  var mapEl = byId('hmap');
+  var map = null, layer = null, markers = [];
 
-  var tips = [
-    {
-      title: 'Stay Hydrated!',
-      desc: 'Drinking enough water helps your body function better, boosts energy and keeps your skin healthy.',
-      badge: 'Drink 6–8 glasses a day!',
-      svg: media.innerHTML
-    },
-    {
-      title: 'Move Your Body Daily!',
-      desc: 'A brisk walk or light stretching improves circulation, lifts your mood and keeps your heart strong.',
-      badge: 'Walk 30 minutes a day!',
-      svg: '<svg viewBox="0 0 220 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-        '<defs>' +
-          '<linearGradient id="htip-bg-2" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#E4F3EC"/>' +
-            '<stop offset="100%" stop-color="#D4E8F8"/>' +
-          '</linearGradient>' +
-        '</defs>' +
-        '<rect width="220" height="140" fill="url(#htip-bg-2)"/>' +
-        '<circle cx="174" cy="34" r="20" fill="#FFD66B" opacity="0.85"/>' +
-        '<path d="M0 104 Q60 90 115 102 T220 96 L220 140 L0 140 Z" fill="#9ED5B5"/>' +
-        '<path d="M0 116 Q75 106 140 118 T220 112 L220 140 L0 140 Z" fill="#78BD96"/>' +
-        '<circle cx="96" cy="68" r="34" fill="#FFFFFF" opacity="0.92"/>' +
-        '<path d="M96 86 C78 74 75 56 85 52 C91 50 94.5 54 96 59 C97.5 54 101 50 107 52 C117 56 114 74 96 86 Z" fill="#7C5CFC"/>' +
-        '<polyline points="72 68 85 68 90 59 96 76 102 63 106 68 120 68" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '</svg>'
-    },
-    {
-      title: 'Prioritize Quality Sleep!',
-      desc: 'Consistent restful sleep helps your immune system recover, sharpens focus and lowers daily stress.',
-      badge: 'Aim for 7–8 hours nightly!',
-      svg: '<svg viewBox="0 0 220 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-        '<defs>' +
-          '<linearGradient id="htip-bg-3" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#272356"/>' +
-            '<stop offset="100%" stop-color="#483D8B"/>' +
-          '</linearGradient>' +
-        '</defs>' +
-        '<rect width="220" height="140" fill="url(#htip-bg-3)"/>' +
-        '<circle cx="52" cy="34" r="2" fill="#FFF7CC"/>' +
-        '<circle cx="164" cy="28" r="2.5" fill="#FFF7CC"/>' +
-        '<circle cx="184" cy="58" r="1.8" fill="#FFF7CC"/>' +
-        '<circle cx="42" cy="78" r="1.8" fill="#FFF7CC"/>' +
-        '<path d="M118 32 A34 34 0 1 0 148 84 A27 27 0 1 1 118 32 Z" fill="#FFE27A"/>' +
-        '<path d="M0 112 Q55 98 110 110 T220 104 L220 140 L0 140 Z" fill="#6353B8" opacity="0.65"/>' +
-        '<path d="M0 122 Q70 112 140 122 T220 116 L220 140 L0 140 Z" fill="#7C5CFC" opacity="0.8"/>' +
-      '</svg>'
-    }
+  var OVERPASS = [
+    'https://overpass-api.de/api/interpreter',
+    'https://overpass.kumi.systems/api/interpreter'
   ];
 
-  var idx = 0;
-  var dots = Array.from(dotsWrap.querySelectorAll('button'));
-
-  function render(newIdx) {
-    idx = (newIdx + tips.length) % tips.length;
-    var item = tips[idx];
-    media.innerHTML = item.svg;
-    titleEl.textContent = item.title;
-    descEl.textContent = item.desc;
-    badgeEl.textContent = item.badge;
-    dots.forEach(function (dot, i) {
-      var active = i === idx;
-      dot.classList.toggle('is-active', active);
-      dot.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
-    card.classList.remove('is-switching');
-    void card.offsetWidth;
-    card.classList.add('is-switching');
+  function setStatus(text, isError) {
+    statusEl.textContent = text;
+    statusEl.classList.toggle('is-error', !!isError);
   }
 
-  prevBtn.addEventListener('click', function () { render(idx - 1); });
-  nextBtn.addEventListener('click', function () { render(idx + 1); });
-  dotsWrap.addEventListener('click', function (e) {
-    var btn = e.target.closest('button[data-tip]');
-    if (btn) render(parseInt(btn.getAttribute('data-tip'), 10));
+  /* distance in km between two lat/lon points (haversine formula) */
+  function distanceKm(lat1, lon1, lat2, lon2) {
+    var rad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  /* API 1: browser Geolocation API */
+  function getMyLocation() {
+    return new Promise(function (resolve, reject) {
+      if (!navigator.geolocation) { reject(new Error('Your browser does not support location.')); return; }
+      navigator.geolocation.getCurrentPosition(
+        function (pos) { resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }); },
+        function (err) {
+          reject(new Error(err.code === 1
+            ? 'Location permission was denied. Allow it in your browser, or type a city or PIN code instead.'
+            : 'Could not get your location. Try typing a city or PIN code.'));
+        },
+        { enableHighAccuracy: false, timeout: 10000 }
+      );
+    });
+  }
+
+  /* API 2: Nominatim (OpenStreetMap) turns a city or PIN code into coordinates */
+  function findPlace(text) {
+    var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=in&q=' + encodeURIComponent(text);
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error('Place search failed.');
+      return res.json();
+    }).then(function (data) {
+      if (!data.length) throw new Error('We could not find "' + text + '". Try another city or PIN code.');
+      return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+    });
+  }
+
+  /* API 3: Overpass (OpenStreetMap) returns real hospitals around a point. Tries a backup server if the first fails. */
+  function fetchHospitals(lat, lon, tryIndex) {
+    tryIndex = tryIndex || 0;
+    var query = '[out:json][timeout:20];(node["amenity"="hospital"](around:6000,' + lat + ',' + lon + ');' +
+                'way["amenity"="hospital"](around:6000,' + lat + ',' + lon + '););out center 40;';
+    return fetch(OVERPASS[tryIndex] + '?data=' + encodeURIComponent(query)).then(function (res) {
+      if (!res.ok) throw new Error('Server busy');
+      return res.json();
+    }).then(function (data) {
+      return data.elements.map(function (el) {
+        var pLat = el.lat !== undefined ? el.lat : (el.center && el.center.lat);
+        var pLon = el.lon !== undefined ? el.lon : (el.center && el.center.lon);
+        var t = el.tags || {};
+        var parts = [t['addr:street'], t['addr:suburb'] || t['addr:city']].filter(Boolean);
+        return {
+          name: t.name || 'Hospital (name not listed)',
+          lat: pLat, lon: pLon,
+          address: parts.join(', '),
+          phone: t.phone || t['contact:phone'] || '',
+          emergency: t.emergency === 'yes',
+          km: distanceKm(lat, lon, pLat, pLon)
+        };
+      }).filter(function (h) { return h.lat !== undefined && h.lon !== undefined; })
+        .sort(function (a, b) { return a.km - b.km; })
+        .slice(0, 12);
+    }).catch(function (err) {
+      if (tryIndex + 1 < OVERPASS.length) return fetchHospitals(lat, lon, tryIndex + 1);
+      throw new Error('Could not load hospitals right now. Please try again in a moment.');
+    });
+  }
+
+  /* Leaflet map: created the first time it is needed (the page must be visible) */
+  function ensureMap(lat, lon) {
+    mapEl.hidden = false;
+    if (!map) {
+      map = L.map(mapEl).setView([lat, lon], 13);
+      /* No API key is needed for either tile source.
+         - Hosted site (Live Server / GitHub Pages): OpenStreetMap tiles. OSM only asks that a Referer is sent.
+         - Page opened as file:// has no Referer, so OSM blocks it. We use Esri tiles there instead.
+           Esri has real map data only up to zoom 15-16, so maxNativeZoom stretches those tiles when zooming closer. */
+      var onFile = location.protocol === 'file:';
+      var tiles = onFile
+        ? L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 18, maxNativeZoom: 15, attribution: 'Tiles &copy; Esri'
+          })
+        : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19, referrerPolicy: 'no-referrer-when-downgrade',
+            attribution: '&copy; OpenStreetMap contributors'
+          });
+      tiles.addTo(map);
+      layer = L.layerGroup().addTo(map);
+    }
+    map.invalidateSize();
+  }
+
+  function makeButton(label, className, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = className; b.textContent = label;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function showResults(center, hospitals) {
+    ensureMap(center.lat, center.lon);
+    layer.clearLayers();
+    markers = [];
+    listEl.innerHTML = '';
+
+    L.circleMarker([center.lat, center.lon], { radius: 9, color: '#7C5CFC', fillColor: '#7C5CFC', fillOpacity: .9 })
+      .bindPopup('You are here').addTo(layer);
+
+    var bounds = [[center.lat, center.lon]];
+    hospitals.forEach(function (h, i) {
+      var marker = L.marker([h.lat, h.lon]).addTo(layer);
+      var pop = document.createElement('div');
+      var strong = document.createElement('b');
+      strong.textContent = h.name;
+      pop.appendChild(strong);
+      pop.appendChild(document.createElement('br'));
+      pop.appendChild(document.createTextNode(h.km.toFixed(1) + ' km away'));
+      marker.bindPopup(pop);
+      markers.push(marker);
+      bounds.push([h.lat, h.lon]);
+
+      var card = document.createElement('div');
+      card.className = 'near-card';
+      var title = document.createElement('h3'); title.textContent = h.name;
+      var dist = document.createElement('p'); dist.className = 'near-dist'; dist.textContent = h.km.toFixed(1) + ' km away';
+      card.appendChild(title); card.appendChild(dist);
+      if (h.address) { var ad = document.createElement('p'); ad.className = 'muted'; ad.textContent = h.address; card.appendChild(ad); }
+      if (h.phone) { var ph = document.createElement('p'); ph.className = 'muted'; ph.textContent = 'Phone: ' + h.phone; card.appendChild(ph); }
+      if (h.emergency) { var pill = document.createElement('div'); var sp = document.createElement('span'); sp.className = 'pill'; sp.textContent = 'Emergency'; pill.appendChild(sp); card.appendChild(pill); }
+
+      var actions = document.createElement('div'); actions.className = 'near-actions';
+      actions.appendChild(makeButton('Show on map', 'btn btn-outline', function () {
+        map.flyTo([h.lat, h.lon], 16);
+        marker.openPopup();
+        mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }));
+      var dir = document.createElement('a');
+      dir.className = 'btn'; dir.target = '_blank'; dir.rel = 'noopener'; dir.textContent = 'Directions';
+      dir.href = 'https://www.google.com/maps/dir/?api=1&destination=' + h.lat + ',' + h.lon;
+      actions.appendChild(dir);
+      card.appendChild(actions);
+      listEl.appendChild(card);
+    });
+
+    if (bounds.length > 1) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 15 });
+    else map.setView([center.lat, center.lon], 14);
+  }
+
+  var isLoading = false;
+
+  function setLoading(loading) {
+    isLoading = loading;
+    byId('near-btn').disabled = loading;
+    byId('near-go').disabled = loading;
+  }
+
+  function run(getCenter) {
+    if (isLoading) return;
+    if (typeof L === 'undefined') { setStatus('The map library did not load. Check your internet connection.', true); return; }
+    setLoading(true);
+    setStatus('Looking for hospitals near you...', false);
+    getCenter().then(function (center) {
+      return fetchHospitals(center.lat, center.lon).then(function (list) {
+        if (!list.length) {
+          setStatus('No hospitals found within 6 km. Try another area.', true);
+          ensureMap(center.lat, center.lon); map.setView([center.lat, center.lon], 13); layer.clearLayers(); listEl.innerHTML = '';
+          return;
+        }
+        showResults(center, list);
+        setTimeout(function () { if (map) map.invalidateSize(); }, 120);
+        setStatus('Showing the ' + list.length + ' closest hospitals (within 6 km).', false);
+      });
+    }).catch(function (err) {
+      setStatus(err.message, true);
+    }).finally(function () {
+      setLoading(false);
+    });
+  }
+
+  byId('near-btn').addEventListener('click', function () { run(getMyLocation); });
+
+  function searchArea() {
+    var text = byId('near-q').value.trim();
+    if (text.length < 3) { setStatus('Please type a city or a PIN code first.', true); return; }
+    run(function () { return findPlace(text); });
+  }
+  byId('near-go').addEventListener('click', searchArea);
+  byId('near-q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); searchArea(); } });
+
+  /* the map needs a resize when the Hospitals page becomes visible again */
+  window.addEventListener('hashchange', function () {
+    if (map) setTimeout(function () { map.invalidateSize(); }, 80);
   });
 })();

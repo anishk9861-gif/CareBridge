@@ -7,6 +7,7 @@
 <title>CareBridge: Connecting people to better healthcare</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 
@@ -28,8 +29,7 @@
   </nav>
   <div class="header-actions">
     <a class="btn btn-emergency" href="#ambulance">Emergency</a>
-    <a class="btn btn-dark" href="#booking">Book appointment</a>
-    <a class="btn btn-outline" id="login-btn" href="#login">Login</a>
+    <a class="btn btn-outline" id="login-btn" href="#login" aria-expanded="false">Login</a>
   </div>
 
   <div class="login-pop" id="login" hidden>
@@ -540,6 +540,19 @@
     <div class="hospital-banner-caption">Partnered multi-specialty hospitals equipped with 24/7 Emergency, Trauma ICU, and Surgical theatres.</div>
   </div>
 
+  <div class="near">
+    <h3>Find hospitals near you</h3>
+    <p class="muted">Uses your location, or a city or PIN code you type, and shows real hospitals from OpenStreetMap on a live map.</p>
+    <div class="near-controls">
+      <button class="btn" type="button" id="near-btn">Use my location</button>
+      <input type="search" id="near-q" placeholder="Or type a city or PIN code">
+      <button class="btn btn-outline" type="button" id="near-go">Search area</button>
+    </div>
+    <p class="near-status" id="near-status" role="status"></p>
+    <div id="hmap" class="hmap" hidden></div>
+    <div class="grid near-list" id="near-list"></div>
+  </div>
+
   <div class="search"><input type="search" id="q-hospitals" placeholder="Search by name, area, PIN code or service"></div>
   <div class="city-pick"><label for="h-city">City</label> <select id="h-city"><option value="">All cities</option><option>New Delhi</option><option>Mumbai</option><option>Bengaluru</option><option>Chennai</option><option>Kolkata</option><option>Hyderabad</option><option>Pune</option></select></div>
   <p class="result-count" id="c-hospitals"></p>
@@ -745,6 +758,7 @@
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

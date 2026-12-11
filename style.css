@@ -15,7 +15,7 @@
   --star: #E47911;
   --price: #C45500;
   --slate: #2B3544;
-  --slate-2: #3d4756;
+  --slate-2: #3C4758;
 }
 
 * {
@@ -631,11 +631,6 @@ td:last-child {
     padding-bottom: 2px;
   }
 }
-@media (max-width: 520px) {
-  .header-actions .btn-dark {
-    display: none;
-  }
-}
 
 .hp-wrap {
   max-width: none;
@@ -939,9 +934,6 @@ footer {
 .btn[href="#booking"]:hover, .hero-actions .btn[href="#doctors"]:hover {
   background: #333;
   color: #fff;
-}
-header .btn[href="#booking"] {
-  border-radius: 999px;
 }
 
 .hero {
@@ -1694,8 +1686,13 @@ body {
   justify-content: center;
   width: 46px;
   height: 46px;
+  margin-top: auto;
   padding: 0;
   border-radius: 50%;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* ---------- Reviews: seven cards, last row centred ---------- */
@@ -1988,4 +1985,82 @@ body {
   .doc-sort select {
     flex: 1;
   }
+}
+
+
+/* ---------- Hospitals: nearby search with map (API) ---------- */
+.near {
+  margin-bottom: 36px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+}
+.near-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 6px;
+}
+.near-controls input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+}
+.near-controls input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(124, 92, 252, .18);
+}
+.near-status {
+  min-height: 22px;
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+.near-status.is-error {
+  color: var(--alert);
+  font-weight: 700;
+}
+.hmap {
+  height: 380px;
+  margin: 12px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  z-index: 0;
+}
+.near-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--tile);
+}
+.near-card p {
+  margin: 0;
+  font-size: 14px;
+}
+.near-dist {
+  font-weight: 700;
+  color: var(--blue);
+}
+.near-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.near-actions .btn {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+@media (max-width: 560px) {
+  .hmap { height: 300px; }
+  .near { padding: 16px; }
 }
